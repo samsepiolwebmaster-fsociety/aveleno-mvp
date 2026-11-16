@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'histoire du site — Aveleno</title>
+<meta name="description" content="Pourquoi et comment Aveleno a été créé : d'une phrase dans une chanson de 2020 à l'avant-première d'ARAPIANO. Une page qui se complète au fil de l'aventure.">
+<meta name="theme-color" content="#070707">
+<link rel="preload" href="/assets/fonts/Archivo-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/aveleno.css">
+<style>
+.ouv{position:relative;overflow:hidden;padding:clamp(28px,6vh,70px) var(--pad) clamp(50px,10vh,120px)}
+.ouv .halo{right:-30%;top:-30%}
+.ouv>*:not(.halo){position:relative;z-index:1}
+.ouv h1{font-size:clamp(64px,17vw,270px);margin:clamp(40px,12vh,140px) 0 0 -.03em}
+.ouv h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;text-transform:none;letter-spacing:-.02em;font-size:.5em;line-height:1;color:var(--accent);margin-top:.1em}
+.ouv p{margin-top:clamp(24px,5vh,50px);font-family:var(--serif);font-size:clamp(22px,2.7vw,38px);line-height:1.15;max-width:26ch}
+.ouv .maj{margin-top:26px;color:var(--dim)}
+
+.etape{position:relative;border-top:1px solid var(--line);padding:clamp(56px,11vh,130px) var(--pad);display:grid;grid-template-columns:1fr;gap:22px}
+.etape .quand{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(58px,7.4vw,118px);line-height:.84;color:#4a463f;overflow-wrap:anywhere}
+.etape .quand small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.09em;font-stretch:100%;font-weight:400;color:var(--accent);margin-bottom:14px;line-height:1.4}
+.etape h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacing:-.015em;max-width:18ch}
+.etape .txt{display:grid;gap:16px;color:var(--soft);line-height:1.65;font-size:clamp(16px,1.2vw,18px);margin-top:20px}
+.etape .txt p{max-width:56ch}
+.etape .txt b{color:var(--ink);font-weight:600}
+.etape .txt a{color:var(--ink);border-bottom:1px solid var(--accent)}
+.etape .txt a:hover{color:var(--accent)}
+.vers{border-left:2px solid var(--accent);padding:4px 0 4px 18px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.3vw,32px);line-height:1.2;color:var(--ink);max-width:28ch}
+.vers span{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.etape.fort{background:linear-gradient(180deg,rgba(255,90,31,.07),transparent 70%)}
+.etape.fort .quand{color:var(--accent)}
+.egal{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);margin-top:8px}
+.egal div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.egal span:first-child{color:var(--accent);font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:0}
+.egal span:last-child{color:var(--ink);text-align:right}
+.suite{border-top:1px solid var(--line);padding:clamp(70px,14vh,160px) var(--pad);text-align:left}
+.suite .display{font-size:clamp(54px,13vw,200px)}
+.suite .display em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;text-transform:none;color:var(--accent)}
+.suite p{margin-top:22px;color:var(--soft);max-width:48ch;line-height:1.6}
+.suite .acts{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+@media (min-width:900px){.etape{grid-template-columns:5fr 7fr;gap:60px}.etape .quand{position:sticky;top:90px;align-self:start}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="/" aria-label="Aveleno, accueil"><i></i>Aveleno</a>
+  <nav class="mono" aria-label="Navigation">
+    <a href="/arapiano/">L'album</a>
+    <a href="/maquettes/">Maquettes</a>
+    <a href="/histoire/" aria-current="page">Histoire</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="ouv">
+  <div class="halo" aria-hidden="true"></div>
+  <div class="mono dim">Pas de « qui sommes-nous »</div>
+  <h1 class="display">L'histoire<em>du site.</em></h1>
+  <p>Pourquoi Aveleno existe, comment il a été construit, et par qui. Dans l'ordre, sans rien enjoliver.</p>
+  <div class="maj mono">Page vivante · dernière mise à jour le 16.11.2026</div>
+</section>
+
+<!-- ═══ Pour ajouter une étape : copier un bloc <section class="etape rv"> et le placer à sa date. ═══ -->
+
+<section class="etape rv">
+  <div class="quand"><small>Avant le site</small>2020</div>
+  <div>
+    <h2>Tout commence par une phrase dans une chanson.</h2>
+    <div class="txt">
+      <p>En 2020, Davis Johnes écrit un titre qu'il appelle <b>Harenbi</b>. Au milieu du texte, une ligne lancée comme une promesse :</p>
+      <p class="vers">« J'frai appli iPhone. »<span>Harenbi · 2020</span></p>
+      <p>La même année, dans <b>Robin des Rues</b>, il écrit ce que cette appli devra faire un jour :</p>
+      <p class="vers">« Ils ont tous pris sans rien donner. J'vais tout reprendre pour tout redonner. »<span>Robin des Rues · mars 2020</span></p>
+      <p>Il n'y a encore ni site ni plan. Seulement l'intention, datée, dans les paroles.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape rv">
+  <div class="quand"><small>Le constat</small>10 ans</div>
+  <div>
+    <h2>Plus de cinq cents titres, et des fractions de centime.</h2>
+    <div class="txt">
+      <p>Davis fait du RnB en français depuis La Réunion. Dix ans de studio, plus de cinq cents titres écrits. Et un calcul que connaissent tous les artistes indépendants : sur les plateformes d'écoute, il faut des centaines de lectures pour gagner ce que rapporte un seul achat.</p>
+      <p>Il ne veut pas quitter ces plateformes. Il veut autre chose à côté : <b>un endroit où celui qui aime un titre peut l'acheter à celui qui l'a fait.</b> Un fichier, un prix, et personne au milieu pour décider de ce que la musique vaut.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape rv">
+  <div class="quand"><small>Printemps</small>2026</div>
+  <div>
+    <h2>La première version s'appelle Harenbi. Elle est jaune.</h2>
+    <div class="txt">
+      <p>Six ans après la chanson, le site existe. Il porte son nom. Un artiste peut créer son compte, déposer un titre et sa pochette. Un visiteur écoute trente secondes, paie, télécharge. Le premier paiement d'essai passe.</p>
+      <p>Davis ne construit pas seul. Dès cette première version, il travaille avec <b>Zoro</b>, son intelligence artificielle. Le partage des rôles n'a pas changé depuis : <b>Davis décide, Zoro fabrique, Davis corrige.</b></p>
+      <p>Le 6 mai 2026, Harenbi prend son nom définitif : <b>Aveleno</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape fort rv" id="madagascar">
+  <div class="quand"><small>20 juin 2026</small>Mada&shy;gascar</div>
+  <div>
+    <h2>Le jour où le site trouve sa raison d'être.</h2>
+    <div class="txt">
+      <p>Davis vient de Madagascar. Ce jour-là, il assiste à l'assemblée d'une association réunionnaise qui construit des écoles et des cantines sur l'île. Dans les comptes, une ligne l'arrête :</p>
+      <div class="egal mono">
+        <div><span>2 €</span><span>Les repas d'un enfant pendant une semaine</span></div>
+      </div>
+      <p>Il rentre avec une idée simple : sur ses propres titres, <b>donner la plus grande part aux enfants de Madagascar</b> et ne garder que de quoi faire tourner la machine. Quelques jours plus tard, il l'écrit noir sur blanc :</p>
+      <p class="vers">« On n'achète plus une musique, on sauve une vie. »<span>Davis Johnes · juillet 2026</span></p>
+      <p>Ce n'est possible qu'en vente directe : avec des fractions de centime, il n'y a rien à partager. Et une autre question arrive dans la foulée : <b>et si chaque artiste d'Aveleno reversait une part à la cause de son choix ?</b> Un endroit où vendre sa musique ferait toujours du bien.</p>
+      <p>Le détail du reversement sera écrit ici, chiffres à l'appui, le jour où il sera en place. Pas avant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape rv">
+  <div class="quand"><small>Rentrée</small>Reprise</div>
+  <div>
+    <h2>La première version s'éteint. On reprend tout.</h2>
+    <div class="txt">
+      <p>L'été passe sur d'autres chantiers. À la rentrée 2026, la première version ne répond plus : ce qui la faisait tourner s'est arrêté, faute d'activité. Rien n'avait encore été vendu, personne n'a rien perdu. Mais il faut reconstruire.</p>
+      <p>La décision : repartir de plus petit, et de plus solide. <b>D'abord la musique de Davis, sur des bases qu'on tient nous-mêmes.</b> Les autres artistes ensuite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape rv">
+  <div class="quand"><small>1er octobre 2026</small>Maquettes</div>
+  <div>
+    <h2>Deux maquettes, gratuites, telles quelles.</h2>
+    <div class="txt">
+      <p>Le site rouvre par un geste : <a href="/maquettes/">deux maquettes</a> sorties de la session sans retouche, à écouter avec les paroles et à télécharger gratuitement.</p>
+      <p>Davis cale lui-même les paroles sur la musique, ligne par ligne, pour que le texte s'allume au bon moment. Chaque fichier porte son empreinte : n'importe qui peut vérifier qu'il a reçu l'original, au bit près.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape rv">
+  <div class="quand"><small>16 novembre 2026</small>Nouveau visage</div>
+  <div>
+    <h2>Une nuit, Davis dort. Zoro redessine le site.</h2>
+    <div class="txt">
+      <p>La consigne tient en une phrase, dictée avant d'aller se coucher : refaire le site pour la sortie, et raconter son histoire au lieu d'écrire un « qui sommes-nous ».</p>
+      <p>Les pages que tu lis ont été dessinées cette nuit-là. Celle-ci aussi : elle sera complétée à chaque étape, par lui et par Zoro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape fort rv">
+  <div class="quand"><small>20 décembre 2026</small>Arapiano</div>
+  <div>
+    <h2>Le premier album vendu ici.</h2>
+    <div class="txt">
+      <p><a href="/arapiano/">ARAPIANO</a>, l'album de Davis Johnes, sort officiellement le 20 décembre 2026. Il est proposé d'abord sur Aveleno, en avant-première, à 9,99 €.</p>
+      <p>C'est le vrai test : un album entier, acheté directement à celui qui l'a écrit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="suite">
+  <div class="display rv">La suite <em>s'écrit ici.</em></div>
+  <p class="rv">L'ouverture aux autres artistes, le reversement pour Madagascar, les prochains titres : chaque étape sera ajoutée à cette page, à sa date.</p>
+  <div class="acts rv">
+    <a class="btn" href="/arapiano/">Écouter l'album <span class="fleche">→</span></a>
+    <a class="btn line" href="/#artistes">Tu es artiste ?</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot mono">
+  <div class="cols"><a href="/">Aveleno</a><a href="/arapiano/">L'album</a><a href="/maquettes/">Maquettes</a></div>
+  <div class="cols"><span>RGPD · aucun cookie, aucun traceur</span></div>
+</footer>
+
+<script src="/assets/aveleno.js" defer></script>
+</body>
+</html>
