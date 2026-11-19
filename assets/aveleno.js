@@ -1,4 +1,4 @@
-// Aveleno — apparition au défilement + pilule du bas. Aucun traceur.
+// Afronaute — apparition au défilement + pilule du bas. Aucun traceur.
 (function(){
   var els=[].slice.call(document.querySelectorAll('.rv'));
   if('IntersectionObserver' in window){

@@ -1,4 +1,4 @@
-# AVELENO (HARENBI)
+# AFRONAUTE (ex-AVELENO, ex-HARENBI)
 
 Distribution MP3 directe pour artistes indépendants francophones.
 
