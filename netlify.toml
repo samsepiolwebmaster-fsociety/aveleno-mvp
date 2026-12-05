@@ -1,21 +1,9 @@
 [build]
   publish = "public"
 
-# Verrou Basic Auth (mot de passe = var d'env SITE_PASSWORD) : seulement les espaces pas encore publics
+# Verrou Basic Auth (mot de passe = var d'env SITE_PASSWORD) : la fonction ne bloque que les espaces pas encore publics
 [[edge_functions]]
-  path = "/maquettes"
-  function = "auth"
-
-[[edge_functions]]
-  path = "/maquettes/*"
-  function = "auth"
-
-[[edge_functions]]
-  path = "/espace-artiste"
-  function = "auth"
-
-[[edge_functions]]
-  path = "/espace-artiste/*"
+  path = "/*"
   function = "auth"
 
 # La racine du domaine montre l'album en avant-première (temporaire)
