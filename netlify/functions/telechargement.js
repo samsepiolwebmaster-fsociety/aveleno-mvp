@@ -46,6 +46,9 @@ export default async (req) => {
   const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
     headers: { Authorization: `Bearer ${cle}` },
   });
+  // Clé refusée par Stripe (expirée, fausse, droits manquants) : à distinguer d'un achat inconnu.
+  if (r.status === 401 || r.status === 403)
+    return json({ error: "Livraison momentanément indisponible. Écris-nous, on t'envoie tes fichiers." }, 502);
   if (!r.ok) return json({ error: "Achat introuvable." }, 404);
   const session = await r.json();
 
