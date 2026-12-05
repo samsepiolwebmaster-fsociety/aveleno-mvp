@@ -27,7 +27,7 @@
 <main class="merci">
   <p class="mono dim">Afronaute</p>
   <h1 class="display">Merci.</h1>
-  <p class="intro">Ton paiement est confirmé. Télécharge tes titres ci-dessous, en MP3 320 kbps. Ce lien reste valable 30 jours : garde cette page ou ton reçu Stripe.</p>
+  <p class="intro">Ton paiement est confirmé. Télécharge tes fichiers ci-dessous, les titres en MP3 320 kbps. Ce lien reste valable 30 jours : garde cette page ou ton reçu Stripe.</p>
   <p class="etat mono" id="etat">Vérification de ton achat…</p>
   <div class="liste" id="liste"></div>
   <p class="aide">Un souci pour télécharger ? Réponds au reçu que tu as reçu par e-mail : on t’envoie tes fichiers à la main.</p>
@@ -42,7 +42,8 @@
   fetch(base).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
   .then(function(x){
     if(!x.ok){ erreur(x.j.error||'Achat introuvable.'); return; }
-    etat.textContent=x.j.achat+' · '+x.j.titres.length+(x.j.titres.length>1?' titres':' titre');
+    var n=x.j.titres.filter(function(t){return t.id!=='pochette'&&t.id!=='poster';}).length, b=x.j.titres.length-n;
+    etat.textContent=x.j.achat+' · '+n+(n>1?' titres':' titre')+(b?' + pochette et poster':'');
     x.j.titres.forEach(function(t){
       var a=document.createElement('a');
       a.href=base+'&titre='+encodeURIComponent(t.id); a.setAttribute('download','');

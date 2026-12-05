@@ -1,10 +1,26 @@
 [build]
-  publish = "."
+  publish = "public"
 
-# Verrou Basic Auth sur tout le site (mot de passe = var d'env SITE_PASSWORD)
+# Verrou Basic Auth (mot de passe = var d'env SITE_PASSWORD) : seulement les espaces pas encore publics
 [[edge_functions]]
-  path = "/*"
+  path = "/maquettes"
   function = "auth"
-  # L'acheteur revient de Stripe sans mot de passe : la page merci et la livraison restent ouvertes
-  # (la livraison vérifie elle-même le paiement chez Stripe).
-  excludedPath = ["/merci", "/merci/*", "/api/telechargement", "/assets/aveleno.css", "/assets/fonts/*", "/favicon.ico"]
+
+[[edge_functions]]
+  path = "/maquettes/*"
+  function = "auth"
+
+[[edge_functions]]
+  path = "/espace-artiste"
+  function = "auth"
+
+[[edge_functions]]
+  path = "/espace-artiste/*"
+  function = "auth"
+
+# La racine du domaine montre l'album en avant-première (temporaire)
+[[redirects]]
+  from = "/"
+  to = "/arapiano/"
+  status = 302
+  force = true

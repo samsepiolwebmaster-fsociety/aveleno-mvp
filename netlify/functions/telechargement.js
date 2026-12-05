@@ -19,7 +19,11 @@ const ALBUM = [
 const OFFRES = {
   plink_1UjJwqA8Pa5cLNZKym2B2sqL: {
     nom: "ARAPIANO",
-    titres: ALBUM.map(([n, t]) => ({ id: n, titre: t, cle: `arapiano/${n}.mp3`, fichier: `${n} - ${t} - Davis Johnes.mp3` })),
+    titres: [
+      ...ALBUM.map(([n, t]) => ({ id: n, titre: t, cle: `arapiano/${n}.mp3`, fichier: `${n} - ${t} - Davis Johnes.mp3` })),
+      { id: "pochette", titre: "La pochette en 3000 px", cle: "arapiano/pochette-3000.jpg", fichier: "ARAPIANO - pochette 3000px - Davis Johnes.jpg", type: "image/jpeg" },
+      { id: "poster", titre: "Le poster A4 à imprimer", cle: "arapiano/poster-a4.pdf", fichier: "ARAPIANO - poster A4 - Davis Johnes.pdf", type: "application/pdf" },
+    ],
   },
   plink_1UjJygA8Pa5cLNZK0xJrWWh0: {
     nom: "COCO",
@@ -73,8 +77,8 @@ export default async (req) => {
 
   return new Response(flux, {
     headers: {
-      "content-type": "audio/mpeg",
-      "content-disposition": `attachment; filename="${t.id}.mp3"; filename*=UTF-8''${encodeURIComponent(t.fichier)}`,
+      "content-type": t.type || "audio/mpeg",
+      "content-disposition": `attachment; filename="${t.id}.${t.fichier.split(".").pop()}"; filename*=UTF-8''${encodeURIComponent(t.fichier)}`,
       "cache-control": "private, no-store",
     },
   });

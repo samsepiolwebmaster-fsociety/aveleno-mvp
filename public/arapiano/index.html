@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/img/afronaute-badge-jaune-detoure.png">
+<title>ARAPIANO — Davis Johnes · Première publique sur Afronaute</title>
+<meta name="description" content="Arapiano, l'album de Davis Johnes. Première publique sur Afronaute, sortie le 20 décembre 2026.">
+<meta name="theme-color" content="#050605">
+<style>
+@font-face{font-family:'Archivo';font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/Archivo-normal-400_900-latin.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/InstrumentSerif-italic-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(assets/fonts/IBMPlexMono-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(assets/fonts/IBMPlexMono-normal-500-latin.woff2) format('woff2')}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050605;--ink:#ece6da;--dim:#8d978f;--line:rgba(132,199,154,.18);
+  --jade:#5aa06e;--jade-2:#84c79a;--or:#f2c230; --afro:#fcc810;
+  --display:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.8,.2,1);
+}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--display);font-stretch:100%;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--jade);color:#050605}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.voile{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 120%,rgba(5,6,5,.9),transparent 60%),
+             linear-gradient(90deg,rgba(5,6,5,.82) 0%,rgba(5,6,5,.35) 42%,transparent 70%);
+  opacity:0;transition:opacity .8s var(--ease)}
+body[data-sec="1"] .voile,body[data-sec="3"] .voile,body[data-sec="4"] .voile{opacity:1}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+.entete{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--pad);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.entete .marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.entete .marque .com{font-weight:500;color:var(--afro)}
+@media (max-width:760px){.entete .marque span{font-size:10px;letter-spacing:.06em}.entete .marque{gap:6px}.entete .acheter{letter-spacing:.06em;font-size:10px}}
+.entete .acheter{white-space:nowrap}
+@media (max-width:430px){.entete{padding-left:14px;padding-right:14px}.entete .marque img{width:42px!important}.entete .marque span{font-size:9.5px;letter-spacing:.03em}.entete .acheter{font-size:9px;letter-spacing:.03em;padding:8px 10px}}
+.entete .marque img{width:54px;height:auto;margin:-6px 0;filter:drop-shadow(0 4px 14px rgba(242,194,48,.28))}
+.entete nav{display:flex;gap:26px;align-items:center}
+.entete nav a{text-decoration:none;color:var(--dim);transition:color .2s}
+.entete nav a:hover{color:var(--ink)}
+.entete .acheter{color:#050605!important;background:var(--afro);box-shadow:0 0 22px 3px rgba(252,200,16,.42),0 0 60px 10px rgba(252,200,16,.18);transition:box-shadow .3s,transform .25s;padding:9px 14px;border-radius:999px}
+@media (max-width:760px){.entete nav a:not(.acheter){display:none}}
+
+.rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:flex-end;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.rail button span{opacity:0;transform:translateX(6px);transition:.3s var(--ease)}
+.rail button:hover span,.rail button.on span{opacity:1;transform:none}
+.rail button i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--dim);transition:.3s}
+.rail button.on i{background:var(--jade-2);box-shadow:0 0 14px var(--jade-2)}
+.rail button.on{color:var(--ink)}
+@media (max-width:760px){.rail{display:none}}
+
+main{position:relative;z-index:10}
+.sec{min-height:100vh;min-height:100svh;padding:120px var(--pad) 140px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.sec--long{min-height:150vh}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade-2);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+h2{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(46px,8vw,124px);margin:18px 0 22px;letter-spacing:-.01em}
+h2 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;font-stretch:100%;font-size:.5em;color:var(--jade-2);line-height:1.1;margin-top:8px;letter-spacing:0}
+.texte{max-width:470px}
+.texte p{color:#c9c4b8;font-size:clamp(16px,1.25vw,18px);margin-top:14px}
+.texte p b{color:var(--ink);font-weight:600}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+.hero{align-items:center;text-align:center;justify-content:flex-end;padding-bottom:clamp(120px,16vh,190px)}
+.hero .kick{justify-content:center}
+.hero .kick::after{content:"";width:28px;height:1px;background:currentColor}
+.titre-geant{font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;
+  font-size:clamp(44px,10.6vw,190px);line-height:.86;white-space:nowrap;letter-spacing:-.035em;margin:20px 0 10px;
+ text-shadow:0 0 60px rgba(90,160,110,.35)}
+.titre-geant span{display:inline-block;transform:translateY(60%);opacity:0;animation:lettre 1.2s var(--ease) forwards;
+  background:linear-gradient(180deg,#f6f2e8 35%,#84c79a 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes lettre{to{transform:none;opacity:1}}
+.logo-dj{display:block;width:clamp(170px,19vw,300px);height:auto;margin:-6px auto -4px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6));opacity:0;animation:lettre 1.2s var(--ease) .75s forwards}
+.signe{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,34px);color:var(--jade-2)}
+.compte{display:flex;gap:clamp(14px,3vw,40px);justify-content:center;margin:34px 0 30px;font-family:var(--mono)}
+.compte div{display:flex;flex-direction:column;align-items:center;min-width:54px}
+.compte b{font-family:var(--display);font-stretch:62%;font-weight:800;font-size:clamp(34px,4.4vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.compte small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--jade-2);outline-offset:3px}
+.btn--plein{background:var(--ink);color:#050605}
+.btn--plein:hover{box-shadow:0 14px 40px -12px rgba(132,199,154,.7)}
+.btn--plein b{font-weight:500;opacity:.5}
+.btn--ligne{box-shadow:inset 0 0 0 1px rgba(236,230,218,.35);color:var(--ink)}
+.btn--ligne:hover{box-shadow:inset 0 0 0 1px var(--jade-2);color:var(--jade-2)}
+.btn svg{width:12px;height:12px;fill:currentColor}
+.descendre{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.descendre i{width:1px;height:38px;background:linear-gradient(var(--jade-2),transparent);animation:goutte 2s ease-in-out infinite}
+@keyframes goutte{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.tubes{justify-content:space-between;padding-top:110px;padding-bottom:100px}
+.tubes h2{font-size:clamp(40px,5.6vw,88px);margin-bottom:0}
+.tubes .tete{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.tubes .tete p{max-width:400px;color:#c9c4b8}
+.liste{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;padding-top:10px}
+.liste button{all:unset;cursor:pointer;text-align:center;padding:12px 4px;border-radius:10px;transition:background .25s,color .25s}
+.liste button .n{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em}
+.liste button .t{display:block;font-stretch:70%;font-weight:700;text-transform:uppercase;font-size:clamp(10px,1vw,14px);line-height:1.1;margin-top:6px}
+.liste button:hover,.liste button.on{background:rgba(132,199,154,.12);color:var(--jade-2)}
+.liste button:focus-visible{outline:1px solid var(--jade-2)}
+.fiche{margin-top:auto;min-height:40px;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,26px);color:var(--ink);text-align:center;transition:opacity .3s}
+@media (max-width:900px){
+  .liste{grid-template-columns:repeat(4,1fr)}
+}
+
+.citation blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(32px,5vw,78px);line-height:1.04;max-width:16ch;letter-spacing:-.01em}
+.citation blockquote span{color:var(--or)}
+.citation blockquote strong{font-weight:400;color:var(--jade-2)}
+.citation .fil{max-width:52ch;margin-top:22px;color:#c9c4b8;font-size:clamp(15px,1.2vw,18px);line-height:1.55}
+.citation cite{display:block;margin-top:26px;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+
+.achat{align-items:flex-start}
+.carte{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:12px;padding:22px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(20,28,22,.78),rgba(8,10,9,.7));box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -50px rgba(90,160,110,.6);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:620px}
+.pochette{width:clamp(120px,15vw,190px);aspect-ratio:1;border-radius:12px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s;box-shadow:0 20px 40px -14px #000}
+.pochette img{width:100%;height:100%;object-fit:cover;display:block}
+.prix{font-stretch:62%;font-weight:900;font-size:clamp(54px,6vw,86px);line-height:.9}
+.prix small{font-family:var(--mono);font-weight:400;font-stretch:100%;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-top:12px;line-height:1.6}
+.avantages{list-style:none;margin:16px 0 18px;display:grid;gap:7px;font-size:14px;color:#c9c4b8}
+.avantages li{display:flex;gap:10px}
+.avantages li::before{content:"✦";color:var(--jade-2);font-size:11px;line-height:1.9}
+.msg{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--or);min-height:18px;margin-top:12px}
+.equipage{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.equipage b{color:var(--or);font-weight:500}
+@media (max-width:620px){.carte{grid-template-columns:1fr}.pochette{width:140px}}
+
+footer{position:relative;z-index:10;padding:40px var(--pad) 120px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);background:linear-gradient(transparent,var(--bg) 40%)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+.radio{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;
+  padding:8px 18px 8px 8px;border-radius:999px;background:rgba(10,14,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 0 0 1px var(--line),0 20px 50px -20px #000;max-width:calc(100vw - 24px)}
+.radio button.jouer{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;background:var(--afro);box-shadow:0 0 18px 2px rgba(252,200,16,.5);color:#050605;display:grid;place-items:center;flex:none;transition:transform .2s}
+.radio button.jouer:hover{transform:scale(1.07)}
+.radio button.jouer:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.radio button.jouer svg{width:14px;height:14px;fill:currentColor}
+.radio .info{display:flex;flex-direction:column;min-width:0}
+.radio .info small{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--jade-2);display:flex;align-items:center;gap:7px}
+.radio .info small i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
+.radio.on .info small i{background:#ff4d3d;box-shadow:0 0 10px #ff4d3d;animation:clig 1.4s infinite}
+@keyframes clig{50%{opacity:.3}}
+.radio .info span{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio canvas{width:64px;height:24px;flex:none}
+@media (max-width:420px){.radio canvas{display:none}}
+
+.cookies{position:fixed;right:16px;bottom:84px;z-index:40;max-width:360px;padding:18px 18px 16px;border-radius:18px;background:rgba(12,16,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:#c9c4b8;transform:translateY(20px);opacity:0;transition:.5s var(--ease)}
+.cookies.on{transform:none;opacity:1}
+.cookies p{padding-right:18px}
+.cookies .rangee{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cookies button{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,230,218,.25)}
+.cookies button.ok{background:var(--ink);color:#050605;box-shadow:none}
+.cookies .x{position:absolute;top:10px;right:12px;padding:4px;box-shadow:none;font-size:14px}
+@media (max-width:520px){.cookies{left:12px;right:12px;max-width:none;bottom:78px}}
+
+@media (max-width:760px){
+  .voile{background:rgba(5,6,5,.5)}
+  body:not([data-sec="0"])   .titre-geant{font-stretch:88%;font-size:17vw}
+  .hero .kick{font-size:10px;letter-spacing:.1em}
+  .hero .kick::before,.hero .kick::after{width:14px}
+}
+.entete .acheter:hover{transform:translateY(-1px);box-shadow:0 0 30px 6px rgba(252,200,16,.55),0 0 80px 16px rgba(252,200,16,.22)}
+.radio{box-shadow:inset 0 0 0 1px rgba(252,200,16,.34),0 0 28px 2px rgba(252,200,16,.26),0 0 80px 8px rgba(252,200,16,.13),0 20px 50px -20px #000!important}
+.radio.on{animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{50%{filter:drop-shadow(0 0 14px rgba(252,200,16,.45))}}
+@media (max-height:860px){.descendre{display:none}}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.titre-geant span{animation:none;transform:none;opacity:1}.grain{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+</head>
+<body data-sec="0">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="voile"></div>
+<div class="grain"></div>
+
+<header class="entete">
+  <a class="marque" href="#accueil"><img src="assets/img/afronaute-badge-jaune-detoure.png" alt=""><span>Afronaute<b class="com">.com</b></span></a>
+  <nav>
+    <a href="#piano">L'album</a>
+    <a href="#tubes">Les titres</a>
+    <a href="#achat" class="acheter">Avant-première</a>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Chapitres">
+  <button data-go="0" class="on"><span>Arapiano</span><i></i></button>
+  <button data-go="1"><span>Les arts à piano</span><i></i></button>
+  <button data-go="2"><span>Onze tubes</span><i></i></button>
+  <button data-go="3"><span>Le haut, le bas</span><i></i></button>
+  <button data-go="4"><span>En orbite</span><i></i></button>
+</nav>
+
+<main>
+    <section class="sec hero" id="accueil" data-sec="0">
+    <p class="kick">Le premier album de Davis Johnes · sortie le 20.12, jour de la Fèt Kaf</p>
+    <h1 class="titre-geant" aria-label="Arapiano"><span>A</span><span>r</span><span>a</span><span>p</span><span>i</span><span>a</span><span>n</span><span>o</span></h1>
+    <img class="logo-dj" src="assets/img/logo-davis-johnes-vert.png" alt="Davis Johnes" width="1000" height="495">
+    <div class="compte" id="compte" aria-label="Compte à rebours avant la sortie">
+      <div><b data-j>--</b><small>jours</small></div>
+      <div><b data-h>--</b><small>heures</small></div>
+      <div><b data-m>--</b><small>minutes</small></div>
+      <div><b data-s>--</b><small>secondes</small></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn--plein" href="#achat">Acheter en avant-première <b>·</b> 9,99 €</a>
+      <button class="btn btn--ligne" data-son><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Allumer le son</button>
+    </div>
+    <div class="descendre"><i></i>Descendre</div>
+  </section>
+
+    <section class="sec sec--long" id="piano" data-sec="1">
+    <div class="texte">
+      <p class="kick rv">01 — Le nom</p>
+      <h2 class="rv d1">Les arts <em>à piano.</em></h2>
+      <p class="rv d2"><b>Arapiano, ce sont « les Arts à Piano ».</b> Le son de Davis Johnes : de l'amapiano, du rap, du RnB, saupoudrés d'électro et de maloya. Tous les genres qui l'habitent, dans un seul album.</p>
+      <p class="rv d3">Un piano que personne n'avait prévu ouvre le disque. Le kayamb offert par son père le referme. Allume le son.</p>
+    </div>
+  </section>
+
+    <section class="sec tubes" id="tubes" data-sec="2">
+    <div class="tete">
+      <div>
+        <p class="kick rv">02 — La méthode</p>
+        <h2 class="rv d1">Onze tubes <em>à essai.</em></h2>
+      </div>
+      <p class="rv d2">Trois ans de travail avec le producteur Ness, titre après titre, comme des tubes à essai. Sam Sepiol d'abord, Allégresse ensuite, puis neuf autres, jusqu'à tenir la formule.</p>
+    </div>
+    <div>
+      <p class="fiche" id="fiche" aria-live="polite">Onze titres, un seul fil : le cœur. Passe sur un tube, clique pour l’écouter.</p>
+      <div class="liste" id="liste"></div>
+    </div>
+  </section>
+
+    <section class="sec sec--long citation" id="vague" data-sec="3">
+    <p class="kick rv">03 — Le sens</p>
+    <blockquote class="rv d1">Énergie, <strong>fréquence</strong>, <span>vibration.</span></blockquote>
+    <cite class="rv d2">Le principe de Tesla, au cœur de l'Arapiano</cite>
+    <p class="fil rv d3">Des log drums qui claquent comme des kicks de rap. Des Reese bass qui font trembler la terre. Des voix qui touchent les anges. Arapiano tient le plus haut et le plus bas de son auteur, et la quête d'une harmonie cosmique : celle de Pythagore.</p>
+  </section>
+
+    <section class="sec achat" id="achat" data-sec="4">
+    <div class="texte">
+      <p class="kick rv">04 — En orbite sur Afronaute</p>
+      <h2 class="rv d1">D'abord <em>ici.</em></h2>
+      <p class="rv d2">Avant sa sortie du 20 décembre, jour de la Fèt Kaf, l'album passe d'abord ici, en avant-première : de la main de l'artiste à la tienne.</p>
+    </div>
+    <div class="carte rv d3">
+      <div class="pochette" id="pochette"><img src="assets/img/arapiano-pochette-960.jpg" alt="Pochette de l'album Arapiano" width="960" height="960"></div>
+      <div>
+        <div class="prix">9,99 €<small>Paiement unique · sortie officielle 20.12.2026</small></div>
+        <ul class="avantages">
+          <li>Les 11 titres en MP3 haute qualité, lisibles partout.</li>
+          <li>À toi pour toujours, sans abonnement.</li>
+          <li>La pochette en 3000 px et son poster A4, à réimprimer chez toi.</li>
+          <li>Ton argent va à l'artiste, sans plateforme entre vous.</li>
+          <li>+ une surprise 🎁</li>
+          <li>Une partie des recettes ira à la lutte contre la pauvreté et la malnutrition à Madagascar.</li>
+        </ul>
+        <button class="btn btn--plein" data-achat>Acheter en avant-première</button>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="equipage rv">Afronaute <b>n°001</b> — Davis Johnes</p>
+  </section>
+</main>
+
+<footer>
+  <span>Afronaute · musique indépendante</span>
+  <a href="#accueil">Retour en haut ↑</a>
+</footer>
+
+<div class="radio" id="radio">
+  <button class="jouer" data-son aria-label="Allumer Radio Afronaute"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+  <div class="info"><small><i></i>Radio Afronaute</small><span id="radio-titre">Arapiano · 10 extraits</span></div>
+  <canvas id="mini" width="128" height="48" aria-hidden="true"></canvas>
+</div>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Cookies">
+  <button class="x" data-ck="fermer" aria-label="Fermer">✕</button>
+  <p>Nous utilisons des cookies pour optimiser notre site web et notre service.</p>
+  <div class="rangee">
+    <button class="ok" data-ck="oui">Accepter les cookies</button>
+    <button data-ck="non">Refuser</button>
+    <button data-ck="pref">Voir les préférences</button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const SORTIE = new Date('2026-12-20T00:00:00+04:00');
+const LIEN_PAIEMENT = 'https://buy.stripe.com/00w7sK6RhcKQ1Lo2AX6oo00';
+const TITRES = ['Intro piano','Karibo','Arapiano','Astrofunambule','Sam Sepiol','Allégresse','Orchestral Androïde','À mon père','Squid Game','Madagasikara','Tessiture de pirate'];
+const NOTES  = ["Ness touche pour la première fois l'Arturia de Davis. Une prise, rien changé.", "« Karibo », c'est « entrez » en malgache. La porte s'ouvre en trois langues.", "« Ils savent pas la vie qu'on mène. » Le morceau qui donne son nom à l'album.", "Un funambule sur un fil entre la Terre et la Lune, pour ne briser aucun cœur.", "Le faux nom d'Elliot dans Mr. Robot. Le tout premier tube à essai.", "La joie, pile au milieu de l'album. Le titre qui a tout lancé.", "Des petits cœurs en verre qui, à petit feu, changent en pierre.", "La voix de son père, en créole : à pied du Barachois au Brûlé, pour une semaine de chantier.", "« La vie c'est pas Squid Game, c'est pire ! » Puis le kayamb arrive.", "Retour aux racines : à 7 ans, seul sur le tarmac. La plus vieille trace chantée de l'album.", "La dernière lettre, adressée à la Musique. Pas mourir sans tout se dire."];
+const PISTES = TITRES.map((t,k) => ({ t, src:`assets/audio/extrait-${String(k+1).padStart(2,'0')}.mp3` }));
+
+const VOIX = { k:['assets/audio/voix-k1.mp3','assets/audio/voix-k2.mp3','assets/audio/voix-k3.mp3'],
+               h:['assets/audio/voix-h1.mp3','assets/audio/voix-h2.mp3','assets/audio/voix-h3.mp3'] };
+let tourVoix = 0, texteAvant = -1;
+const PREMIERE = 1;
+const HORS_RADIO = [7];
+
+const mobile = matchMedia('(max-width:760px)').matches;
+const calme  = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N = mobile ? 16000 : 30000;
+const Q = new URLSearchParams(location.search), CY0 = +(Q.get('cy')||0), FIGE = Q.has('fige');
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setClearColor(0x050605, 1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 200);
+camera.position.set(0, 0, 14);
+
+const rnd = Math.random, TAU = Math.PI * 2;
+const gauss = () => { let u=0,v=0; while(!u)u=rnd(); while(!v)v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v); };
+const P = [0,1,2,3,4].map(() => new Float32Array(N*3));
+const DATA = new Float32Array(N*4);
+const EXTRA = new Float32Array(N*2);
+
+for (let i=0;i<N;i++){
+  const bras = i % 3, r = Math.pow(rnd(), 1.4) * 6.4 + .15;
+  const a = bras/3*TAU + r*.95 + gauss()*.32/(1+r*.25);
+  const ep = gauss() * .28 * (1 - r/7.2);
+  P[0].set([Math.cos(a)*r + gauss()*.12, ep, Math.sin(a)*r + gauss()*.12], i*3);
+}
+
+const PIA = new Float32Array(N*3), KAY = new Float32Array(N*3);
+const CLE = new Float32Array(N*3), TYP = new Float32Array(N*3);
+function rect(x0,x1,z0,z1,bord){
+  if (rnd() < bord){
+    const per = 2*(x1-x0)+2*(z1-z0); let t = rnd()*per;
+    if (t < x1-x0) return [x0+t, z0]; t -= x1-x0;
+    if (t < z1-z0) return [x1, z0+t]; t -= z1-z0;
+    if (t < x1-x0) return [x1-t, z1]; t -= x1-x0;
+    return [x0, z1-t];
+  }
+  return [x0+rnd()*(x1-x0), z0+rnd()*(z1-z0)];
+}
+function rond(cx,cz,r,bord){ const a = rnd()*TAU, rr = rnd() < bord ? r : Math.sqrt(rnd())*r; return [cx+Math.cos(a)*rr, cz+Math.sin(a)*rr]; }
+const range = (x, w) => Math.min(1, Math.max(0, x/w + .5));
+
+{
+  const BL = 36, LW = .34, LONG = 2.6, X0 = -BL*LW/2, JEU = .035;
+  const noires = []; for (let k=0;k<BL-1;k++){ const o = k % 7; if (o!==2 && o!==6) noires.push(k); }
+  for (let i=0;i<N;i++){
+    let x,y,z,cle,typ=0;
+    if (rnd() < .3){ const k = noires[(rnd()*noires.length)|0], cx = X0 + (k+1)*LW, w = LW*.3;
+      [x,z] = rect(cx-w, cx+w, -LONG/2, -LONG/2+LONG*.6, .55); y = .24; cle = (k+1)/BL; typ = 1; }
+    else { const k = (rnd()*BL)|0, x0 = X0 + k*LW + JEU, x1 = X0 + (k+1)*LW - JEU;
+      if (rnd() < .14){ x = x0 + rnd()*(x1-x0); z = LONG/2; y = -rnd()*.24; } else { [x,z] = rect(x0, x1, -LONG/2, LONG/2, .5); y = 0; }
+      cle = (k+.5)/BL; }
+    PIA.set([x, y, z], i*3); CLE[i*3] = cle; TYP[i*3] = typ;
+  }
+}
+
+{
+  const KW = 6.6, KD = 4.4, EP = .7, NT = 34, PAS = (KW - .5)/NT;
+  for (let i=0;i<N;i++){
+    let x,y=0,z,typ=.6; const t = rnd();
+    if (t < .6){
+      const k = (rnd()*NT)|0, cx = -KW/2 + .25 + (k+.5)*PAS, r = PAS*.36, dessous = rnd() < .28;
+      const a = rnd() < .75 ? (rnd()<.5 ? 0 : Math.PI) + (rnd()-.5)*.5 : rnd()*TAU;
+      x = cx + Math.cos(a)*r; y = Math.abs(Math.sin(a))*r*(dessous?-1:1) - (dessous?EP:0); z = (rnd()*2-1)*(KD/2 - .2);
+    } else if (t < .74){
+      typ = .25; const b = .16, c = rnd();
+      if (c < .5){ x = (rnd()*2-1)*KW/2; z = (rnd()<.5?-1:1)*(KD/2 - rnd()*b); }
+      else { z = (rnd()*2-1)*KD/2; x = (rnd()<.5?-1:1)*(KW/2 - rnd()*b); }
+      y = .08 - rnd()*(EP+.12);
+    } else if (t < .79){
+      typ = .5; [x,z] = rect(-KW/2 + .15, KW/2 - .15, -.12, .12, .6); y = .12;
+    } else if (t < .92){
+      typ = .5; const zb = (rnd()<.5?-1:1)*(KD/2 - .6); x = (rnd()*2-1)*(KW/2 - .18);
+      const tri = Math.abs(((x*3.4) % 2 + 2) % 2 - 1)*2 - 1;
+      z = zb + (rnd()<.5 ? tri : -tri)*.17 + (rnd()-.5)*.02; y = .11;
+    } else {
+      typ = .8; x = (rnd()*2-1)*(KW/2 - .3); z = (rnd()*2-1)*(KD/2 - .3); y = -EP*.75;
+    }
+    KAY.set([x, y, z], i*3); CLE[i*3+2] = range(x, KW); TYP[i*3+2] = typ;
+  }
+}
+P[1].set(PIA);
+
+const NT = 11, RT = .26, HT = 2.5;
+const niveaux = Array.from({length:NT}, () => .3 + rnd()*.45);
+for (let i=0;i<N;i++){
+  const t = i % NT, liquide = rnd() < .38 ? 1 : 0;
+  const u = t/(NT-1) - .5;
+  const cx = u * 10.4, cy = -Math.abs(u)*1.2 + .3, cz = -Math.abs(u)*2.2;
+  let x,y,z;
+  const a = rnd()*TAU;
+  if (liquide){
+    const h = niveaux[t]*HT, rr = Math.sqrt(rnd())*RT*.86;
+    y = -HT/2 + rnd()*h; x = Math.cos(a)*rr; z = Math.sin(a)*rr;
+    if (y < -HT/2 + RT){ const k = Math.sqrt(Math.max(0, RT*RT - (-HT/2+RT - y)**2)); x*=k/RT; z*=k/RT; }
+  } else {
+    const s = rnd();
+    if (s < .82){ y = -HT/2 + RT + rnd()*(HT-RT); x = Math.cos(a)*RT; z = Math.sin(a)*RT; }
+    else if (s < .95){ const ph = rnd()*Math.PI/2; y = -HT/2 + RT - Math.sin(ph)*RT; x = Math.cos(a)*Math.cos(ph)*RT; z = Math.sin(a)*Math.cos(ph)*RT; }
+    else { y = HT/2; x = Math.cos(a)*RT*1.25; z = Math.sin(a)*RT*1.25; }
+  }
+  P[2].set([cx+x, cy+y, cz+z], i*3);
+  DATA[i*4+2] = t; DATA[i*4+3] = liquide;
+}
+
+for (let i=0;i<N;i++){
+  const x = (rnd()*2-1) * 9.5;
+  P[3].set([x, gauss()*.07, gauss()*.18], i*3);
+}
+
+const L = new THREE.Vector3(.62, .18, -1).normalize();
+for (let i=0;i<N;i++){
+  if (rnd() < .16){
+    const r = 7 + rnd()*9, a = rnd()*TAU, b = Math.acos(2*rnd()-1);
+    P[4].set([Math.sin(b)*Math.cos(a)*r, Math.cos(b)*r*.6, Math.sin(b)*Math.sin(a)*r - 4], i*3);
+    EXTRA[i*2+1] = 1; continue;
+  }
+  let v;
+  do { v = new THREE.Vector3(gauss(), gauss(), gauss()).normalize(); } while (v.z < -.02 || v.dot(L) < -.32 + rnd()*.12);
+  const R = 3 * (1 + (rnd()<.12 ? rnd()*.05 : 0));
+  P[4].set([v.x*R, v.y*R, v.z*R], i*3);
+}
+
+for (let i=0;i<N;i++) DATA[i*4] = rnd();
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(P[0], 3));
+geo.setAttribute('p1', new THREE.BufferAttribute(P[1], 3));
+geo.setAttribute('p1k', new THREE.BufferAttribute(KAY, 3));
+geo.setAttribute('aCle', new THREE.BufferAttribute(CLE, 3));
+geo.setAttribute('aTyp', new THREE.BufferAttribute(TYP, 3));
+geo.setAttribute('p2', new THREE.BufferAttribute(P[2], 3));
+geo.setAttribute('p3', new THREE.BufferAttribute(P[3], 3));
+geo.setAttribute('p4', new THREE.BufferAttribute(P[4], 3));
+geo.setAttribute('aData', new THREE.BufferAttribute(DATA, 4));
+geo.setAttribute('aExtra', new THREE.BufferAttribute(EXTRA, 2));
+geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 30);
+
+const BINS = 64;
+const specData = new Uint8Array(BINS);
+const specTex = new THREE.DataTexture(specData, BINS, 1, THREE.RedFormat, THREE.UnsignedByteType);
+specTex.minFilter = specTex.magFilter = THREE.LinearFilter; specTex.needsUpdate = true;
+
+const uniforms = {
+  uTime:{value:0}, uMorph:{value:0}, uBass:{value:0}, uMid:{value:0}, uHigh:{value:0}, uSon:{value:0}, uCycle:{value:CY0},
+  uPix:{value:renderer.getPixelRatio()}, uSize:{value: mobile ? 46 : 38}, uFocus:{value:-1},
+  uSpec:{value:specTex}, uMouse:{value:new THREE.Vector3(99,99,0)}, uMouseOn:{value:0}
+};
+
+const mat = new THREE.ShaderMaterial({
+  uniforms, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  vertexShader:`
+    uniform float uCycle,uTime,uMorph,uBass,uMid,uHigh,uSon,uPix,uSize,uFocus,uMouseOn;
+    uniform vec3 uMouse; uniform sampler2D uSpec;
+    attribute vec3 p1,p1k,p2,p3,p4,aCle,aTyp; attribute vec4 aData; attribute vec2 aExtra;
+    varying vec3 vCol; varying float vA;
+    const vec3 JADE=vec3(.353,.627,.431), JADE2=vec3(.52,.78,.60), CREME=vec3(.93,.90,.85), OR=vec3(.95,.76,.19), NUIT=vec3(.10,.22,.14);
+    mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,s, 0.,1.,0., -s,0.,c);}
+    mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0., 0.,c,-s, 0.,s,c);}
+    float spec(float x){return texture2D(uSpec,vec2(x,.5)).r;}
+
+    vec3 un(int j){return vec3(j==0?1.:0., j==1?1.:0., j==2?1.:0.);}
+    void instrument(int j, out vec3 p, out vec3 c, out float e){
+      vec3 u=un(j); vec3 k=p1*u.x+p1k*u.z; float cle=dot(aCle,u), typ=dot(aTyp,u);
+      float s=spec(.02+pow(cle,1.5)*.7);
+      float vague=(.5+.5*sin(uTime*2.2-cle*14.))*.55*(1.-uSon);
+      float jeu=max(s,vague);
+      if(typ<.1){ k.y+=jeu*.55; c=mix(CREME*.9,JADE2,jeu*.9); e=.6+jeu*1.3; }
+      else if(typ<.4){ k.y+=jeu*.08; c=mix(CREME*.6,JADE2,jeu*.45); e=.6+jeu*.6; }
+      else if(typ<.55){ k.y+=jeu*.1; c=mix(CREME*.8,OR,jeu*.6); e=.7+jeu*.8; }
+      else if(typ<.7){ k.y+=jeu*.32; c=mix(OR*.62,CREME*.85,aData.x*.6)*(.8+jeu*.5); e=.55+jeu*1.1; }
+      else if(typ<.9){ k.y+=abs(sin(uTime*17.+aData.x*80.))*(.06+uBass*.5+(1.-uSon)*.05); c=OR; e=.45+uBass*1.4; }
+      else { k.y+=jeu*.33; c=mix(JADE*.8,OR,jeu); e=.6+jeu*1.3; }
+      if(j==2){ k.x+=sin(uTime*13.)*.04*(.3+uBass*2.); }
+      p=rX(-1.08)*k; p.y-=.2;
+    }
+
+    void forme(int i, out vec3 p, out vec3 c, out float e){
+      float h=aData.x;
+      if(i==0){
+        vec3 g=position; float r=length(g.xz);
+        g=rY(uTime*(.05+.22/(r+.8)))*g;
+        g.y+=sin(r*2.6-uTime*3.)*.25*uBass*(1.-r/7.);
+        p=rX(.52)*g;
+        float coeur=smoothstep(2.6,0.,r);
+        c=mix(JADE,CREME,coeur*.8); if(h>.965) c=OR;
+        e=.55+coeur*.6+uBass*.5;
+      } else if(i==1){
+        float cy=uCycle; int ia=int(mod(floor(cy),2.))*2, ib=int(mod(floor(cy)+1.,2.))*2;
+        float t=clamp((fract(cy)-.72-aData.x*.14)/.14,0.,1.); t=t*t*(3.-2.*t);
+        vec3 pa,pb,ca,cb; float ea,eb;
+        instrument(ia,pa,ca,ea); instrument(ib,pb,cb,eb);
+        p=mix(pa,pb,t); float vol=sin(t*3.14159);
+        p+=vec3(sin(h*91.+uTime),cos(h*57.-uTime),sin(h*33.))*vol*.7;
+        c=mix(ca,cb,t); e=mix(ea,eb,t)*(1.+vol*.3);
+      } else if(i==2){
+        vec3 t=p2; float focus=1.-step(.5,abs(aData.z-uFocus));
+        if(aData.w>.5){ t.y+=sin(uTime*2.+h*40.)*.03+fract(h*7.+uTime*.12*(1.+focus*3.))*.06*focus; t.x+=sin(uTime*3.+h*20.)*.015; }
+        p=rY(sin(uTime*.25)*.12)*t;
+        p.y+=sin(uTime*.8+aData.z)*.06+uBass*.15*aData.w;
+        c=aData.w>.5?mix(JADE,JADE2,h):CREME*.6;
+        if(focus>.5) c=aData.w>.5?OR:CREME;
+        e=(aData.w>.5?.9:.35)+focus*.9+uMid*.4*aData.w;
+      } else if(i==3){
+        vec3 w=p3; float x=w.x, env=exp(-x*x*.018);
+        float amp=(1.1+uBass*2.6)*env;
+        float y=sin(x*1.05-uTime*1.5)*.65+sin(x*2.6+uTime*2.1)*.25+sin(x*5.3-uTime*3.4)*.1*(1.+uHigh*3.);
+        p=vec3(x, w.y+y*amp, w.z+cos(x*.7-uTime*.9)*.8);
+        float haut=smoothstep(-.2,.6,y*amp);
+        c=mix(JADE*.9,OR,haut);
+        e=.55+abs(y)*.5+uBass*.4;
+      } else {
+        vec3 m=p4;
+        if(aExtra.y>.5){ p=m; c=CREME; e=.18+.5*step(.985,h)*(.5+.5*sin(uTime*3.+h*90.)); }
+        else { p=rY(sin(uTime*.22)*.3)*rX(sin(uTime*.17)*.1)*(m*(1.+uBass*.06)); c=mix(OR,CREME,h*.35); e=.7+uBass*.5; }
+      }
+    }
+    void main(){
+      float m=clamp(uMorph,0.,4.), i0=floor(m), f=m-i0;
+      f=clamp((f-aData.x*.32)/.68,0.,1.); f=f*f*(3.-2.*f);
+      int a=int(i0), b=int(min(i0+1.,4.));
+      vec3 pa,pb,ca,cb; float ea,eb;
+      forme(a,pa,ca,ea); forme(b,pb,cb,eb);
+      vec3 pos=mix(pa,pb,f);
+
+      float vol=sin(f*3.14159);
+      pos+=vec3(sin(aData.x*91.+uTime),cos(aData.x*57.-uTime),sin(aData.x*33.))*vol*.9;
+      vec4 wp=modelMatrix*vec4(pos,1.);
+
+      vec2 d=wp.xy-uMouse.xy; float dist=length(d);
+      wp.xy+=normalize(d+1e-4)*smoothstep(1.8,0.,dist)*.75*uMouseOn;
+      vec4 mv=viewMatrix*wp;
+      gl_Position=projectionMatrix*mv;
+      float taille=(.55+aData.x*.9)*(1.+uBass*.5*aData.x);
+      gl_PointSize=uSize*uPix*taille/-mv.z;
+      vCol=mix(ca,cb,f); vA=mix(ea,eb,f)*(1.+vol*.4);
+    }`,
+  fragmentShader:`
+    varying vec3 vCol; varying float vA;
+    void main(){
+      float d=length(gl_PointCoord-.5);
+      float a=smoothstep(.5,0.,d); a*=a;
+      gl_FragColor=vec4(vCol*a*vA*.62,1.);
+    }`
+});
+const points = new THREE.Points(geo, mat);
+const groupe = new THREE.Group(); groupe.add(points); scene.add(groupe);
+
+{
+  const M = mobile ? 900 : 1800, pos = new Float32Array(M*3);
+  for (let i=0;i<M;i++){ const r=40+rnd()*40, a=rnd()*TAU, b=Math.acos(2*rnd()-1); pos.set([Math.sin(b)*Math.cos(a)*r, Math.cos(b)*r, Math.sin(b)*Math.sin(a)*r-20], i*3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({color:0x9fb8a6, size:1.4, sizeAttenuation:false, transparent:true, opacity:.55, depthWrite:false})));
+}
+
+const CADRES = [
+  {x:0,   y:.9, s:1.0, ry:0},
+  {x:2.2, y:.3, s:.72, ry:-.22},
+  {x:0,   y:-.1,s:.95, ry:0},
+  {x:0,   y:-.4,s:1.0, ry:0},
+  {x:3.4, y:.1, s:.95, ry:0},
+];
+const CADRES_MOBILE = [
+  {x:0, y:1.6, s:.62, ry:0},
+  {x:0, y:3.9, s:.4,  ry:-.15},
+  {x:0, y:.3,  s:.47, ry:0},
+  {x:0, y:-3.4,s:.5,  ry:0},
+  {x:.4,y:3.6, s:.5,  ry:0},
+];
+const cadres = mobile ? CADRES_MOBILE : CADRES;
+
+const secs = [...document.querySelectorAll('main .sec')];
+let morphCible = 0, morph = 0, secActuelle = 0;
+function lireScroll(){
+  const y = scrollY + innerHeight*.5;
+  let i = 0;
+  for (let k=0;k<secs.length;k++) if (secs[k].offsetTop <= y) i = k;
+  const s = secs[i], next = secs[i+1];
+  let f = 0;
+  if (next){ const debut = s.offsetTop + s.offsetHeight*.55, fin = next.offsetTop + innerHeight*.1; f = Math.min(1, Math.max(0, (y - debut)/(fin - debut))); }
+  morphCible = i + f;
+  const sec = Math.round(morphCible);
+  if (sec !== secActuelle){ secActuelle = sec; document.body.dataset.sec = sec; document.querySelectorAll('.rail button').forEach((b,k)=>b.classList.toggle('on', k===sec)); }
+}
+addEventListener('scroll', lireScroll, {passive:true});
+document.querySelectorAll('.rail button').forEach(b => b.addEventListener('click', () => secs[+b.dataset.go].scrollIntoView({behavior: calme ? 'auto' : 'smooth'})));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+document.querySelectorAll('.titre-geant span').forEach((s,k) => s.style.animationDelay = (.15 + k*.06) + 's');
+
+const ray = new THREE.Raycaster(), plan = new THREE.Plane(new THREE.Vector3(0,0,1), 0), ndc = new THREE.Vector2(), hit = new THREE.Vector3();
+let mx = 0, my = 0, sourisVue = 0;
+addEventListener('pointermove', e => {
+  mx = e.clientX/innerWidth*2-1; my = -(e.clientY/innerHeight*2-1);
+  ndc.set(mx,my); ray.setFromCamera(ndc,camera);
+  if (ray.ray.intersectPlane(plan, hit)) uniforms.uMouse.value.copy(hit);
+  sourisVue = e.pointerType === 'mouse' ? 1 : 0;
+});
+document.addEventListener('pointerleave', () => sourisVue = 0);
+
+const liste = document.getElementById('liste'), fiche = document.getElementById('fiche');
+TITRES.forEach((t,k) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<span class="n">${String(k+1).padStart(2,'0')}</span><span class="t"></span>`;
+  b.querySelector('.t').textContent = t;
+  const on = () => { uniforms.uFocus.value = k; liste.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); fiche.textContent = `${t} — ${NOTES[k]}`; };
+  b.addEventListener('pointerenter', on); b.addEventListener('focus', on); b.addEventListener('click', () => { on(); ecouter(k); });
+  liste.appendChild(b);
+});
+liste.addEventListener('pointerleave', () => { uniforms.uFocus.value = enCours; liste.querySelectorAll('button').forEach(x=>x.classList.remove('on')); fiche.textContent = 'Onze titres, un seul fil : le cœur. Passe sur un tube, clique pour l’écouter.'; });
+
+const cpt = document.getElementById('compte');
+function rebours(){
+  let s = Math.max(0, Math.floor((SORTIE - Date.now())/1000));
+  const j = Math.floor(s/86400); s -= j*86400; const h = Math.floor(s/3600); s -= h*3600; const m = Math.floor(s/60); s -= m*60;
+  cpt.querySelector('[data-j]').textContent = j; cpt.querySelector('[data-h]').textContent = String(h).padStart(2,'0');
+  cpt.querySelector('[data-m]').textContent = String(m).padStart(2,'0'); cpt.querySelector('[data-s]').textContent = String(s).padStart(2,'0');
+}
+rebours(); setInterval(rebours, 1000);
+
+const radio = document.getElementById('radio');
+const audio = new Audio(); audio.preload = 'none';
+const titreRadio = document.getElementById('radio-titre');
+let ctx, analyser, freq, demarre = false, enVoix = false, piste = -1, suivante = PREMIERE, enCours = -1;
+function auHasard(){ let k; do { k = Math.floor(Math.random()*PISTES.length); } while (k === piste || HORS_RADIO.includes(k)); return k; }
+function jouerVoix(){ enVoix = true; const qui = tourVoix++ % 2 ? 'h' : 'k'; let n; do n = Math.floor(Math.random()*3); while (n === texteAvant); texteAvant = n; audio.src = VOIX[qui][n]; titreRadio.textContent = 'Afronaute Radio · annonce'; return audio.play(); }
+function jouerPiste(k){
+  enVoix = false; piste = k; enCours = k; audio.src = PISTES[k].src;
+  titreRadio.textContent = `${String(k+1).padStart(2,'0')} · ${PISTES[k].t} · extrait`;
+  if (!liste.matches(':hover')) uniforms.uFocus.value = k;
+  return audio.play();
+}
+audio.addEventListener('ended', () => { if (enVoix) jouerPiste(suivante); else { suivante = auHasard(); jouerVoix(); } });
+function brancher(){
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaElementSource(audio);
+  analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .78;
+  src.connect(analyser); analyser.connect(ctx.destination);
+  freq = new Uint8Array(analyser.frequencyBinCount);
+}
+async function ecouter(k){ brancher(); if (ctx.state === 'suspended') await ctx.resume(); demarre = true; try { await jouerPiste(k); } catch(e){ if (e.name !== 'AbortError') titreRadio.textContent = 'Extrait indisponible'; } }
+const PLAY = 'M8 5v14l11-7z', PAUSE = 'M6 4h4v16H6zm8 0h4v16h-4z';
+function icones(joue){
+  document.querySelectorAll('[data-son] path').forEach(p => p.setAttribute('d', joue ? PAUSE : PLAY));
+  document.querySelectorAll('.btn[data-son]').forEach(b => b.lastChild.textContent = joue ? ' Couper le son' : ' Allumer le son');
+  radio.classList.toggle('on', joue);
+}
+async function son(){
+  brancher();
+  if (ctx.state === 'suspended') await ctx.resume();
+  try {
+    if (!demarre){ demarre = true; await jouerVoix(); }
+    else if (audio.paused) await audio.play();
+    else audio.pause();
+  } catch(e){ if (e.name !== 'AbortError') titreRadio.textContent = 'Extrait indisponible'; }
+}
+audio.addEventListener('play', () => icones(true));
+audio.addEventListener('pause', () => icones(false));
+document.querySelectorAll('[data-son]').forEach(b => b.addEventListener('click', son));
+
+const mini = document.getElementById('mini').getContext('2d');
+function lireSon(){
+  const u = uniforms;
+  if (analyser && !audio.paused){
+    analyser.getByteFrequencyData(freq);
+    const n = freq.length;
+    for (let k=0;k<BINS;k++){ const a = Math.floor(Math.pow(k/BINS, 1.7)*n*.72), b = Math.max(a+1, Math.floor(Math.pow((k+1)/BINS,1.7)*n*.72)); let s=0; for (let j=a;j<b;j++) s+=freq[j]; specData[k] = s/(b-a); }
+    specTex.needsUpdate = true;
+    const moy = (a,b) => { let s=0; for (let j=a;j<b;j++) s+=freq[j]; return s/(b-a)/255; };
+    u.uBass.value += (Math.pow(moy(1,8),1.6) - u.uBass.value)*.35;
+    u.uMid.value  += (moy(10,60) - u.uMid.value)*.25;
+    u.uHigh.value += (moy(80,180) - u.uHigh.value)*.25;
+    u.uSon.value  += (1 - u.uSon.value)*.05;
+  } else {
+    for (let k=0;k<BINS;k++) specData[k] *= .9; specTex.needsUpdate = true;
+    u.uBass.value *= .92; u.uMid.value *= .92; u.uHigh.value *= .92; u.uSon.value *= .95;
+  }
+
+  mini.clearRect(0,0,128,48);
+  for (let k=0;k<16;k++){ const v = specData[k*3]/255, h = 4 + v*40; mini.fillStyle = v > .55 ? '#fcc810' : '#84c79a'; mini.fillRect(k*8+1, 48-h, 5, h); }
+}
+
+document.querySelectorAll('[data-achat]').forEach(b => b.addEventListener('click', e => {
+  if (LIEN_PAIEMENT){ location.href = LIEN_PAIEMENT; return; }
+  document.getElementById('msg').textContent = 'Le paiement n’est pas encore ouvert. Reviens très vite.';
+}));
+
+const poch = document.getElementById('pochette');
+poch.addEventListener('pointermove', e => { const r = poch.getBoundingClientRect(); const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5; poch.style.transform = `perspective(600px) rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.04)`; });
+poch.addEventListener('pointerleave', () => poch.style.transform = '');
+
+const ck = document.getElementById('cookies');
+setTimeout(() => ck.classList.add('on'), 1600);
+ck.addEventListener('click', e => { const v = e.target.dataset.ck; if (!v) return; if (v === 'pref'){ ck.querySelector('p').textContent = 'Mesure d\'audience (temps passé, pages vues, provenance) : désactivée tant que tu ne l\'acceptes pas.'; return; } ck.classList.remove('on'); });
+
+function taille(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  camera.position.z = w/h < 1 ? 17 : 14;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', () => { taille(); lireScroll(); });
+taille(); lireScroll();
+
+let avant = performance.now();
+let cx = 0, cy = 0;
+function boucle(){
+  const now = performance.now(), dt = Math.min((now - avant)/1000, .05); avant = now;
+  uniforms.uTime.value += dt * (calme ? .3 : 1);
+  if (!FIGE) uniforms.uCycle.value += dt / (calme ? 14 : 7);
+  morph += (morphCible - morph) * (calme ? 1 : Math.min(1, dt*3.2));
+  uniforms.uMorph.value = morph;
+  uniforms.uMouseOn.value += (sourisVue - uniforms.uMouseOn.value)*.08;
+  lireSon();
+
+  const i0 = Math.floor(morph), f = morph - i0, A = cadres[Math.min(i0,4)], B = cadres[Math.min(i0+1,4)];
+  const e = f*f*(3-2*f);
+  groupe.position.x = A.x + (B.x-A.x)*e; groupe.position.y = A.y + (B.y-A.y)*e;
+  groupe.scale.setScalar(A.s + (B.s-A.s)*e); groupe.rotation.y = A.ry + (B.ry-A.ry)*e;
+
+  cx += (mx*.6 - cx)*.04; cy += (my*.35 - cy)*.04;
+  camera.position.x = cx; camera.position.y = cy; camera.lookAt(0,0,0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(boucle);
+}
+boucle();
+</script>
+</body>
+</html>
