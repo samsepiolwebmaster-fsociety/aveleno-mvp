@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merci — tes MP3 · Afronaute</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070707">
+<link rel="preload" href="/assets/fonts/Archivo-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/aveleno.css">
+<style>
+:root{--accent:#5aa06e}
+.merci{max-width:720px;margin:0 auto;padding:clamp(40px,10vh,110px) var(--pad) 80px}
+.merci h1{font-size:clamp(44px,11vw,110px);margin:10px 0 6px}
+.merci .intro{color:var(--soft);max-width:52ch;line-height:1.5}
+.liste{margin:34px 0 0;display:grid;gap:10px}
+.liste a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border:1px solid rgba(242,239,232,.12);text-decoration:none;color:inherit}
+.liste a:hover,.liste a:focus-visible{border-color:var(--accent)}
+.liste a span:last-child{color:var(--accent);white-space:nowrap}
+.etat{margin-top:28px;color:var(--soft)}
+.etat.erreur{color:#e8a29b}
+.aide{margin-top:40px;color:var(--soft);font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<main class="merci">
+  <p class="mono dim">Afronaute</p>
+  <h1 class="display">Merci.</h1>
+  <p class="intro">Ton paiement est confirmé. Télécharge tes titres ci-dessous, en MP3 320 kbps. Ce lien reste valable 30 jours : garde cette page ou ton reçu Stripe.</p>
+  <p class="etat mono" id="etat">Vérification de ton achat…</p>
+  <div class="liste" id="liste"></div>
+  <p class="aide">Un souci pour télécharger ? Réponds au reçu que tu as reçu par e-mail : on t’envoie tes fichiers à la main.</p>
+</main>
+<script>
+(function(){
+  var etat=document.getElementById('etat'), liste=document.getElementById('liste');
+  var sid=new URLSearchParams(location.search).get('session_id')||'';
+  function erreur(m){ etat.textContent=m; etat.classList.add('erreur'); }
+  if(!sid){ erreur('Lien incomplet : reviens depuis la page de paiement ou ton reçu.'); return; }
+  var base='/api/telechargement?session_id='+encodeURIComponent(sid);
+  fetch(base).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+  .then(function(x){
+    if(!x.ok){ erreur(x.j.error||'Achat introuvable.'); return; }
+    etat.textContent=x.j.achat+' · '+x.j.titres.length+(x.j.titres.length>1?' titres':' titre');
+    x.j.titres.forEach(function(t){
+      var a=document.createElement('a');
+      a.href=base+'&titre='+encodeURIComponent(t.id); a.setAttribute('download','');
+      var g=document.createElement('span'); g.textContent=(t.id.length===2?t.id+' · ':'')+t.titre;
+      var d=document.createElement('span'); d.className='mono'; d.textContent='Télécharger';
+      a.appendChild(g); a.appendChild(d); liste.appendChild(a);
+    });
+  }).catch(function(){ erreur('Connexion impossible. Recharge la page dans un instant.'); });
+})();
+</script>
+</body>
+</html>
