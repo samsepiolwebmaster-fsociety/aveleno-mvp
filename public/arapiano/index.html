@@ -143,6 +143,9 @@ h2 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;t
 footer{position:relative;z-index:10;padding:40px var(--pad) 120px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);background:linear-gradient(transparent,var(--bg) 40%)}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
+footer .zot{flex-basis:100%;text-align:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);opacity:.75;transition:opacity .3s,color .3s}
+footer .zot b{color:var(--ink);font-weight:500}
+footer .zot:hover{opacity:1}
 
 .radio{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;
   padding:8px 18px 8px 8px;border-radius:999px;background:rgba(10,14,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -286,6 +289,7 @@ footer a:hover{color:var(--ink)}
   <span>Afronaute · musique indépendante</span>
   <span class="legal"><a href="/histoire/">L'histoire</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a> · <a href="/confidentialite/">Confidentialité</a></span>
   <a href="#accueil">Retour en haut ↑</a>
+  <a class="zot" href="https://zotapp.re/?ref=afronaute" target="_blank" rel="noopener" id="zot">Tu veux le même&nbsp;? <b>by zotapp.re</b></a>
 </footer>
 
 <div class="radio" id="radio">
@@ -401,28 +405,28 @@ const range = (x, w) => Math.min(1, Math.max(0, x/w + .5));
 }
 
 {
-  const L = 6.2, R = 1.45, SA = .48, LF = 2.1, FE = .07;
-  const dansFente = (x, s) => (Math.abs(Math.abs(s) - SA) < FE && Math.abs(x) < LF) || (Math.abs(x) < FE && Math.abs(s) < SA);
+  const L = 6.2, R = 1.45, LF = 2.2, FE = .09, RE = R*.6, LE = .5;
+  const BAG = [[-2.7, R+2.5, -1.3, -.85, R+.1, .12], [2.4, R+2.2, -1.5, .75, R+.1, .1]];
   for (let i=0;i<N;i++){
     let x,y,z,typ=.6; const t = rnd();
-    if (t < .62){
-      let s; do { x = (rnd()*2-1)*(L/2 - .1); s = (rnd()*2-1)*R*1.35;
-        if (rnd() < .45){ const b = rnd(); if (b < .7){ s = (rnd()<.5?-1:1)*(SA + (rnd()<.5?-1:1)*(FE+.02)); x = (rnd()*2-1)*LF; } else { x = (rnd()<.5?-1:1)*(FE+.02); s = (rnd()*2-1)*SA; } }
-      } while (dansFente(x, s));
-      const a = s / R; y = Math.cos(a)*R; z = Math.sin(a)*R;
-      if (Math.abs(s) < SA && Math.abs(x) < LF) typ = 1;
-    } else if (t < .82){
-      x = (rnd()*2-1)*L/2; const a = (rnd()*2-1)*Math.PI; y = Math.cos(a)*R; z = Math.sin(a)*R;
-    } else if (t < .9){
-      typ = .5; const cote = rnd() < .5 ? -1 : 1, a = rnd()*TAU;
-      if (cote > 0 && rnd() < .5){ const rr = .55 + rnd()*.12; x = L/2 + rnd()*.9; y = Math.cos(a)*rr*.8 + .25; z = Math.sin(a)*rr*.8; }
-      else { const rr = rnd() < .6 ? R : Math.sqrt(rnd())*R; x = cote*L/2; y = Math.cos(a)*rr; z = Math.sin(a)*rr; }
+    if (t < .5){
+      let sa; do { x = (rnd()*2-1)*(L/2 - .05); sa = (rnd()*2-1)*R*1.3;
+        if (rnd() < .4){ x = (rnd()*2-1)*LF; sa = (rnd()<.5?-1:1)*(FE + rnd()*.05); }
+      } while (Math.abs(x) < LF && Math.abs(sa) < FE);
+      const an = sa / R; y = Math.cos(an)*R; z = Math.sin(an)*R;
+      if (Math.abs(x) < LF + .05 && Math.abs(sa) < FE + .07) typ = 1;
+    } else if (t < .72){
+      x = (rnd()*2-1)*L/2; const an = (rnd()*2-1)*Math.PI; y = Math.cos(an)*R; z = Math.sin(an)*R;
+    } else if (t < .84){
+      typ = .5; const cote = rnd() < .5 ? -1 : 1, an = rnd()*TAU, q = rnd();
+      if (q < .35){ const rr = rnd() < .5 ? R : Math.sqrt(rnd())*R; x = cote*L/2; y = Math.cos(an)*rr; z = Math.sin(an)*rr; }
+      else if (q < .8){ x = cote*(L/2 + rnd()*LE); y = Math.cos(an)*RE; z = Math.sin(an)*RE; }
+      else { const rr = Math.sqrt(rnd())*RE; x = cote*(L/2 + LE); y = Math.cos(an)*rr; z = Math.sin(an)*rr; }
     } else {
-      typ = .5; const k = rnd() < .5 ? 0 : 1, u = rnd(), a = rnd()*TAU;
-      const x0 = -2.3 + k*.3, z0 = -1.7 + k*.26, x1 = .7 + k*.3, z1 = .1 + k*.26;
-      x = x0 + (x1-x0)*u + Math.cos(a)*.07; z = z0 + (z1-z0)*u; y = R + .14 + Math.sin(a)*.07;
+      typ = .5; const g = BAG[i & 1], u = rnd(), an = rnd()*TAU, ep = .085;
+      x = g[0] + (g[3]-g[0])*u + Math.cos(an)*ep; y = g[1] + (g[4]-g[1])*u + Math.sin(an)*ep; z = g[2] + (g[5]-g[2])*u + Math.cos(an+1.3)*ep;
     }
-    LOG.set([x, y, z], i*3); CLE[i*3+1] = range(x, L); TYP[i*3+1] = typ;
+    LOG.set([x, y, z], i*3); CLE[i*3+1] = range(x, L + 2*LE); TYP[i*3+1] = typ;
   }
 }
 P[1].set(PIA);
@@ -774,6 +778,16 @@ function boucle(){
   requestAnimationFrame(boucle);
 }
 boucle();
+</script>
+<script>
+
+(function(){
+  function compte(type){ var d = JSON.stringify({slug:'arapiano', type:type});
+    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/compteur', new Blob([d], {type:'application/json'}))) return; } catch(e){}
+    fetch('/api/compteur', {method:'POST', body:d, headers:{'content-type':'application/json'}, keepalive:true}).catch(function(){}); }
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1' && location.hostname !== 'zoro') compte('visite');
+  var z = document.getElementById('zot'); if (z) z.addEventListener('click', function(){ compte('zotapp'); });
+})();
 </script>
 </body>
 </html>
