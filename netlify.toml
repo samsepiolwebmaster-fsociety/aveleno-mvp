@@ -7,4 +7,4 @@
   function = "auth"
   # L'acheteur revient de Stripe sans mot de passe : la page merci et la livraison restent ouvertes
   # (la livraison vérifie elle-même le paiement chez Stripe).
-  excludedPath = ["/merci", "/merci/*", "/api/telechargement"]
+  excludedPath = ["/merci", "/merci/*", "/api/telechargement", "/assets/aveleno.css", "/assets/fonts/*", "/favicon.ico"]
