@@ -266,7 +266,7 @@ void main(){
   vec3 p = position;
   p += normalize(p - vec3(0.0, p.y, 0.0) + 0.001) * vTete * 0.35 * sin(uT * 6.0 + aS * 30.0);
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_PointSize = (aS * (1.0 + vTete * 1.6) + aG * 3.2 * passe) * uPx / -mv.z;
+  gl_PointSize = min((aS * (1.0 + vTete * 1.6) + aG * 1.8 * passe) * uPx / -mv.z, 14.0);
   gl_Position = projectionMatrix * mv;
 }`;
 const frag = `
