@@ -66,7 +66,7 @@ export default async (req) => {
   if (!titreDemande) {
     return json({
       achat: offre.nom,
-      titres: offre.titres.map(({ id, titre }) => ({ id, titre })),
+      titres: offre.titres.map(({ id, titre, fichier }) => ({ id, titre, fichier })),
     });
   }
 

@@ -19,6 +19,12 @@
 .liste a:hover,.liste a:focus-visible{border-color:var(--accent)}
 .liste a span:last-child{color:var(--accent);white-space:nowrap}
 .etat{margin-top:28px;color:var(--soft)}
+.tout{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;margin:34px 0 0;padding:20px 22px;background:#f2c230;color:#0a0a0a;font-weight:700}
+.tout:hover,.tout:focus-visible{background:#ffd447}
+.tout[disabled]{cursor:progress;opacity:.85}
+.tout .mono{font-weight:500;white-space:nowrap}
+.ou{margin:26px 0 0;color:var(--soft);font-size:14px}
+.liste.apres{margin-top:12px}
 .etat.erreur{color:#e8a29b}
 .aide{margin-top:40px;color:var(--soft);font-size:14px;line-height:1.5}
 </style>
@@ -29,10 +35,33 @@
   <h1 class="display">Merci.</h1>
   <p class="intro">Ton paiement est confirmé. Télécharge tes fichiers ci-dessous, les titres en MP3 320 kbps. Ce lien reste valable 30 jours : garde cette page ou ton reçu Stripe.</p>
   <p class="etat mono" id="etat">Vérification de ton achat…</p>
+  <button class="tout" id="tout" hidden><span>Tout télécharger en un seul dossier</span><span class="mono" id="tout-etat">.zip</span></button>
+  <p class="ou mono dim" id="ou" hidden>Ou titre par titre :</p>
   <div class="liste" id="liste"></div>
   <p class="aide">Un souci pour télécharger ? Réponds au reçu que tu as reçu par e-mail : on t’envoie tes fichiers à la main.</p>
 </main>
 <script>
+function zipStock(fichiers){ /* fichiers : [{nom, data:Uint8Array}] → tableau de morceaux pour un Blob .zip (sans compression : les MP3 sont déjà compressés) */
+  var T=zipStock.T; if(!T){ T=zipStock.T=new Uint32Array(256); for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; T[n]=c>>>0; } }
+  function crc(d){ var c=0xFFFFFFFF; for(var i=0;i<d.length;i++) c=T[(c^d[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+  var te=new TextEncoder(), morceaux=[], central=[], pos=0, now=new Date();
+  var dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF, dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+  fichiers.forEach(function(f){
+    var nom=te.encode(f.nom), c=crc(f.data), L=new DataView(new ArrayBuffer(30));
+    L.setUint32(0,0x04034b50,true); L.setUint16(4,20,true); L.setUint16(6,0x0800,true); L.setUint16(8,0,true);
+    L.setUint16(10,dt,true); L.setUint16(12,dd,true); L.setUint32(14,c,true); L.setUint32(18,f.data.length,true); L.setUint32(22,f.data.length,true);
+    L.setUint16(26,nom.length,true); L.setUint16(28,0,true);
+    var C=new DataView(new ArrayBuffer(46));
+    C.setUint32(0,0x02014b50,true); C.setUint16(4,20,true); C.setUint16(6,20,true); C.setUint16(8,0x0800,true); C.setUint16(10,0,true);
+    C.setUint16(12,dt,true); C.setUint16(14,dd,true); C.setUint32(16,c,true); C.setUint32(20,f.data.length,true); C.setUint32(24,f.data.length,true);
+    C.setUint16(28,nom.length,true); C.setUint32(42,pos,true);
+    morceaux.push(L.buffer,nom,f.data); central.push(C.buffer,nom);
+    pos+=30+nom.length+f.data.length;
+  });
+  var taille=central.reduce(function(s,x){return s+(x.byteLength);},0), E=new DataView(new ArrayBuffer(22));
+  E.setUint32(0,0x06054b50,true); E.setUint16(8,fichiers.length,true); E.setUint16(10,fichiers.length,true); E.setUint32(12,taille,true); E.setUint32(16,pos,true);
+  return morceaux.concat(central,[E.buffer]);
+}
 (function(){
   var etat=document.getElementById('etat'), liste=document.getElementById('liste');
   var sid=new URLSearchParams(location.search).get('session_id')||'';
@@ -44,6 +73,7 @@
     if(!x.ok){ erreur(x.j.error||'Achat introuvable.'); return; }
     var n=x.j.titres.filter(function(t){return ['pochette','poster','licence'].indexOf(t.id)<0;}).length, b=x.j.titres.length-n;
     etat.textContent=x.j.achat+' · '+n+(n>1?' titres':' titre')+(b?' + pochette, poster et licence':'');
+    if(x.j.titres.length>1) toutEnUn(x.j);
     x.j.titres.forEach(function(t){
       var a=document.createElement('a');
       a.href=base+'&titre='+encodeURIComponent(t.id); a.setAttribute('download','');
@@ -52,6 +82,28 @@
       a.appendChild(g); a.appendChild(d); liste.appendChild(a);
     });
   }).catch(function(){ erreur('Connexion impossible. Recharge la page dans un instant.'); });
+  function toutEnUn(achat){
+    var btn=document.getElementById('tout'), info=document.getElementById('tout-etat'), dossier=achat.achat+' - Davis Johnes';
+    btn.hidden=false; document.getElementById('ou').hidden=false; liste.className='liste apres';
+    info.textContent=achat.titres.length+' fichiers · .zip';
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return; btn.disabled=true;
+      var fichiers=[], i=0;
+      (function suivant(){
+        if(i===achat.titres.length){
+          info.textContent='Assemblage…';
+          var url=URL.createObjectURL(new Blob(zipStock(fichiers),{type:'application/zip'})), a=document.createElement('a');
+          a.href=url; a.download=dossier+'.zip'; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+          info.textContent='C\u2019est parti ✓'; btn.disabled=false; return;
+        }
+        var t=achat.titres[i]; info.textContent=(i+1)+' / '+achat.titres.length+'…';
+        fetch(base+'&titre='+encodeURIComponent(t.id)).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(function(b){ fichiers.push({nom:dossier+'/'+(t.fichier||t.titre), data:new Uint8Array(b)}); i++; suivant(); })
+        .catch(function(){ info.textContent='Échec : utilise les liens titre par titre'; btn.disabled=false; });
+      })();
+    });
+  }
 })();
 </script>
 </body>
