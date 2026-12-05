@@ -23,6 +23,7 @@ const OFFRES = {
       ...ALBUM.map(([n, t]) => ({ id: n, titre: t, cle: `arapiano/${n}.mp3`, fichier: `${n} - ${t} - Davis Johnes.mp3` })),
       { id: "pochette", titre: "La pochette en 3000 px", cle: "arapiano/pochette-3000.jpg", fichier: "ARAPIANO - pochette 3000px - Davis Johnes.jpg", type: "image/jpeg" },
       { id: "poster", titre: "Le poster A4 à imprimer", cle: "arapiano/poster-a4.pdf", fichier: "ARAPIANO - poster A4 - Davis Johnes.pdf", type: "application/pdf" },
+      { id: "licence", titre: "La licence d'utilisation", cle: "arapiano/licence.pdf", fichier: "ARAPIANO - licence d'utilisation - Davis Johnes.pdf", type: "application/pdf" },
     ],
   },
   plink_1UjJygA8Pa5cLNZK0xJrWWh0: {

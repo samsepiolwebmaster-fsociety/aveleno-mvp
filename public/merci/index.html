@@ -42,8 +42,8 @@
   fetch(base).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
   .then(function(x){
     if(!x.ok){ erreur(x.j.error||'Achat introuvable.'); return; }
-    var n=x.j.titres.filter(function(t){return t.id!=='pochette'&&t.id!=='poster';}).length, b=x.j.titres.length-n;
-    etat.textContent=x.j.achat+' · '+n+(n>1?' titres':' titre')+(b?' + pochette et poster':'');
+    var n=x.j.titres.filter(function(t){return ['pochette','poster','licence'].indexOf(t.id)<0;}).length, b=x.j.titres.length-n;
+    etat.textContent=x.j.achat+' · '+n+(n>1?' titres':' titre')+(b?' + pochette, poster et licence':'');
     x.j.titres.forEach(function(t){
       var a=document.createElement('a');
       a.href=base+'&titre='+encodeURIComponent(t.id); a.setAttribute('download','');

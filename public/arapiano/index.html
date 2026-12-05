@@ -195,6 +195,7 @@ footer a:hover{color:var(--ink)}
   <nav>
     <a href="#piano">L'album</a>
     <a href="#tubes">Les titres</a>
+    <a href="/histoire/">L'histoire</a>
     <a href="#achat" class="acheter">Avant-première</a>
   </nav>
 </header>
@@ -229,8 +230,8 @@ footer a:hover{color:var(--ink)}
     <div class="texte">
       <p class="kick rv">01 — Le nom</p>
       <h2 class="rv d1">Les arts <em>à piano.</em></h2>
-      <p class="rv d2"><b>Arapiano, ce sont « les Arts à Piano ».</b> Le son de Davis Johnes : de l'amapiano, du rap, du RnB, saupoudrés d'électro et de maloya. Tous les genres qui l'habitent, dans un seul album.</p>
-      <p class="rv d3">Un piano que personne n'avait prévu ouvre le disque. Le kayamb offert par son père le referme. Allume le son.</p>
+      <p class="rv d2"><b>Arapiano, ce sont « les Arts à Piano ».</b> La seconde éprouvette de Davis Johnes après « 7 Vie ». Une expérience musicale : de l'amapiano, du rap, du RnB, saupoudrés d'électro et de maloya. Tous les genres qui l'habitent, dans un seul album.</p>
+      <p class="rv d3">Une composition improvisée au piano, que personne n'avait prévue, ouvre le disque. Le kayamb offert par son père le referme. Allume la radio Afronaute !</p>
     </div>
   </section>
 
@@ -251,8 +252,8 @@ footer a:hover{color:var(--ink)}
     <section class="sec sec--long citation" id="vague" data-sec="3">
     <p class="kick rv">03 — Le sens</p>
     <blockquote class="rv d1">Énergie, <strong>fréquence</strong>, <span>vibration.</span></blockquote>
-    <cite class="rv d2">Le principe de Tesla, au cœur de l'Arapiano</cite>
-    <p class="fil rv d3">Des log drums qui claquent comme des kicks de rap. Des Reese bass qui font trembler la terre. Des voix qui touchent les anges. Arapiano tient le plus haut et le plus bas de son auteur, et la quête d'une harmonie cosmique : celle de Pythagore.</p>
+    <cite class="rv d2">Le principe de Tesla, au cœur de la musique</cite>
+    <p class="fil rv d3">Des log drums qui frappent comme des kicks de trap. Des Reese bass qui font vibrer le verre. Une voix qui peut toucher les anges. Arapiano tient le plus haut et le plus bas de son auteur dans la quête d'une harmonie cosmique : celle de Pythagore.</p>
   </section>
 
     <section class="sec achat" id="achat" data-sec="4">
@@ -283,7 +284,7 @@ footer a:hover{color:var(--ink)}
 
 <footer>
   <span>Afronaute · musique indépendante</span>
-  <span class="legal"><a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a> · <a href="/confidentialite/">Confidentialité</a></span>
+  <span class="legal"><a href="/histoire/">L'histoire</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a> · <a href="/confidentialite/">Confidentialité</a></span>
   <a href="#accueil">Retour en haut ↑</a>
 </footer>
 
@@ -309,7 +310,7 @@ import * as THREE from 'three';
 const SORTIE = new Date('2026-12-20T00:00:00+04:00');
 const LIEN_PAIEMENT = 'https://buy.stripe.com/00w7sK6RhcKQ1Lo2AX6oo00';
 const TITRES = ['Intro piano','Karibo','Arapiano','Astrofunambule','Sam Sepiol','Allégresse','Orchestral Androïde','À mon père','Squid Game','Madagasikara','Tessiture de pirate'];
-const NOTES  = ["Ness touche pour la première fois l'Arturia de Davis. Une prise, rien changé.", "« Karibo », c'est « entrez » en malgache. La porte s'ouvre en trois langues.", "« Ils savent pas la vie qu'on mène. » Le morceau qui donne son nom à l'album.", "Un funambule sur un fil entre la Terre et la Lune, pour ne briser aucun cœur.", "Le faux nom d'Elliot dans Mr. Robot. Le tout premier tube à essai.", "La joie, pile au milieu de l'album. Le titre qui a tout lancé.", "Des petits cœurs en verre qui, à petit feu, changent en pierre.", "La voix de son père, en créole : à pied du Barachois au Brûlé, pour une semaine de chantier.", "« La vie c'est pas Squid Game, c'est pire ! » Puis le kayamb arrive.", "Retour aux racines : à 7 ans, seul sur le tarmac. La plus vieille trace chantée de l'album.", "La dernière lettre, adressée à la Musique. Pas mourir sans tout se dire."];
+const NOTES  = ["Ness touche pour la première fois l'Arturia de Davis. Une prise, rien changé.", "« Karibo », c'est « entrez » en malgache. La porte s'ouvre en trois langues.", "« Ils savent pas la vie qu'on mène. » L'hymne de l'album.", "Un funambule sur un fil entre la Terre et la Lune, pour ne briser aucun cœur.", "Le faux nom d'Elliot dans Mr. Robot. Le tout premier tube à essai.", "Le titre qui a tout lancé.", "Davis nous emmène en 2137, où les androïdes ont des cœurs en verre.", "La voix de son père, en créole : à pied du Barachois au Brûlé, pour une semaine de chantier.", "« La vie c'est pas Squid Game, c'est pire ! » Puis le kayamb arrive.", "Retour aux racines : « à 7 ans, seul sur le tarmac ». Une biographie en trois âges.", "La dernière lettre, adressée à la Musique. Pas mourir sans tout se dire."];
 const PISTES = TITRES.map((t,k) => ({ t, src:`assets/audio/extrait-${String(k+1).padStart(2,'0')}.mp3` }));
 
 const VOIX = { k:['assets/audio/voix-k1.mp3','assets/audio/voix-k2.mp3','assets/audio/voix-k3.mp3'],
@@ -643,7 +644,7 @@ const audio = new Audio(); audio.preload = 'none';
 const titreRadio = document.getElementById('radio-titre');
 let ctx, analyser, freq, demarre = false, enVoix = false, piste = -1, suivante = PREMIERE, enCours = -1;
 function auHasard(){ let k; do { k = Math.floor(Math.random()*PISTES.length); } while (k === piste || HORS_RADIO.includes(k)); return k; }
-function jouerVoix(){ enVoix = true; const qui = tourVoix++ % 2 ? 'h' : 'k'; let n; do n = Math.floor(Math.random()*3); while (n === texteAvant); texteAvant = n; audio.src = VOIX[qui][n]; titreRadio.textContent = 'Afronaute Radio · annonce'; return audio.play(); }
+function jouerVoix(){ enVoix = true; const qui = 'k'; tourVoix++; let n; do n = Math.floor(Math.random()*3); while (n === texteAvant); texteAvant = n; audio.src = VOIX[qui][n]; titreRadio.textContent = 'Afronaute Radio · annonce'; return audio.play(); }
 function jouerPiste(k){
   enVoix = false; piste = k; enCours = k; audio.src = PISTES[k].src;
   titreRadio.textContent = `${String(k+1).padStart(2,'0')} · ${PISTES[k].t} · extrait`;

@@ -1,195 +1,367 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>L'histoire du site — Afronaute</title>
-<meta name="description" content="Pourquoi et comment Afronaute a été créé : d'une phrase dans une chanson de 2020 à l'avant-première d'ARAPIANO. Une page qui se complète au fil de l'aventure.">
-<meta name="theme-color" content="#070707">
-<link rel="preload" href="/assets/fonts/Archivo-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/aveleno.css">
+<meta name="description" content="Pourquoi Afronaute existe, comment il a été construit, et par qui. De la phrase d'une chanson en 2020 au premier album vendu ici.">
+<meta name="theme-color" content="#050605">
+<link rel="icon" href="/arapiano/assets/img/afronaute-badge-jaune-detoure.png">
+<link rel="preload" href="/arapiano/assets/fonts/Archivo-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-.ouv{position:relative;overflow:hidden;padding:clamp(28px,6vh,70px) var(--pad) clamp(50px,10vh,120px)}
-.ouv .halo{right:-30%;top:-30%}
-.ouv>*:not(.halo){position:relative;z-index:1}
-.ouv h1{font-size:clamp(64px,17vw,270px);margin:clamp(40px,12vh,140px) 0 0 -.03em}
-.ouv h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;text-transform:none;letter-spacing:-.02em;font-size:.5em;line-height:1;color:var(--accent);margin-top:.1em}
-.ouv p{margin-top:clamp(24px,5vh,50px);font-family:var(--serif);font-size:clamp(22px,2.7vw,38px);line-height:1.15;max-width:26ch}
-.ouv .maj{margin-top:26px;color:var(--dim)}
+@font-face{font-family:'Archivo';font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(/arapiano/assets/fonts/Archivo-normal-400_900-latin.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/arapiano/assets/fonts/InstrumentSerif-italic-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/arapiano/assets/fonts/IBMPlexMono-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/arapiano/assets/fonts/IBMPlexMono-normal-500-latin.woff2) format('woff2')}
+:root{
+  --bg:#050605;--ink:#ece6da;--dim:#8d978f;--line:rgba(132,199,154,.18);
+  --jade:#5aa06e;--jade-2:#84c79a;--or:#f2c230;--afro:#fcc810;
+  --display:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.7,.1,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--display);font-size:17px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--jade);color:#050605}
+a{color:inherit}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.voile{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,6,5,.92) 0%,rgba(5,6,5,.72) 38%,rgba(5,6,5,0) 62%)}
+@media (max-width:860px){.voile{background:linear-gradient(180deg,rgba(5,6,5,.55),rgba(5,6,5,.82))}}
 
-.etape{position:relative;border-top:1px solid var(--line);padding:clamp(56px,11vh,130px) var(--pad);display:grid;grid-template-columns:1fr;gap:22px}
-.etape .quand{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(58px,7.4vw,118px);line-height:.84;color:#4a463f;overflow-wrap:anywhere}
-.etape .quand small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.09em;font-stretch:100%;font-weight:400;color:var(--accent);margin-bottom:14px;line-height:1.4}
-.etape h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacing:-.015em;max-width:18ch}
-.etape .txt{display:grid;gap:16px;color:var(--soft);line-height:1.65;font-size:clamp(16px,1.2vw,18px);margin-top:20px}
-.etape .txt p{max-width:56ch}
-.etape .txt b{color:var(--ink);font-weight:600}
-.etape .txt a{color:var(--ink);border-bottom:1px solid var(--accent)}
-.etape .txt a:hover{color:var(--accent)}
-.vers{border-left:2px solid var(--accent);padding:4px 0 4px 18px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.3vw,32px);line-height:1.2;color:var(--ink);max-width:28ch}
-.vers span{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-top:10px}
-.etape.fort{background:linear-gradient(180deg,rgba(255,90,31,.07),transparent 70%)}
-.etape.fort .quand{color:var(--accent)}
-.egal{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);margin-top:8px}
-.egal div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.egal span:first-child{color:var(--accent);font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:0}
-.egal span:last-child{color:var(--ink);text-align:right}
-.suite{border-top:1px solid var(--line);padding:clamp(70px,14vh,160px) var(--pad);text-align:left}
-.suite .display{font-size:clamp(54px,13vw,200px)}
-.suite .display em{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;text-transform:none;color:var(--accent)}
-.suite p{margin-top:22px;color:var(--soft);max-width:48ch;line-height:1.6}
-.suite .acts{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
-@media (min-width:900px){.etape{grid-template-columns:5fr 7fr;gap:60px}.etape .quand{position:sticky;top:90px;align-self:start}}
+/* en-tête : le même que la page de l'album */
+.entete{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--pad);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,rgba(5,6,5,.85),rgba(5,6,5,0))}
+.entete .marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.entete .marque img{width:54px;height:auto;margin:-6px 0;filter:drop-shadow(0 4px 14px rgba(242,194,48,.28))}
+.entete .marque .com{font-weight:500;color:var(--afro)}
+.entete nav{display:flex;gap:26px;align-items:center}
+.entete nav a{text-decoration:none;color:var(--dim);transition:color .2s}
+.entete nav a:hover,.entete nav a[aria-current]{color:var(--ink)}
+.entete .acheter{color:#050605!important;background:var(--afro);padding:9px 14px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 0 22px 3px rgba(252,200,16,.42),0 0 60px 10px rgba(252,200,16,.18)}
+@media (max-width:760px){.entete nav a:not(.acheter){display:none}.entete .marque span{font-size:10px;letter-spacing:.06em}.entete .acheter{font-size:10px;letter-spacing:.06em}}
+@media (max-width:430px){.entete{padding-left:14px;padding-right:14px}.entete .marque img{width:42px}}
+
+main{position:relative;z-index:2}
+.bloc{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 80px;max-width:calc(620px + 2*var(--pad))}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade-2);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+
+.ouverture h1{font-weight:900;font-stretch:72%;font-size:clamp(64px,12vw,150px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase;margin:18px 0 6px}
+.ouverture h1 em{display:block;font-family:var(--serif);font-weight:400;font-stretch:100%;text-transform:none;font-size:.52em;color:var(--jade-2);letter-spacing:0;margin-top:.12em}
+.ouverture p{color:#cfc9bd;max-width:470px;margin-top:18px}
+.maj{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:26px}
+.descendre{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:46px;display:flex;align-items:center;gap:10px}
+.descendre i{width:1px;height:34px;background:linear-gradient(var(--jade-2),transparent);animation:goutte 2.2s var(--ease) infinite}
+@keyframes goutte{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.etape .quand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade-2);display:flex;align-items:baseline;gap:14px}
+.etape .quand b{font-family:var(--display);font-weight:900;font-stretch:72%;font-size:clamp(46px,7vw,84px);line-height:1;letter-spacing:0;color:var(--ink);text-transform:uppercase}
+.etape.fort .quand b{color:var(--afro);text-shadow:0 0 30px rgba(252,200,16,.35)}
+.etape h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:16px 0 18px;max-width:560px}
+.etape p{color:#cfc9bd;margin-top:12px;max-width:560px}
+.etape p b{color:var(--ink);font-weight:600}
+.etape a{color:var(--afro);text-decoration:none;border-bottom:1px solid rgba(252,200,16,.4)}
+.vers{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,30px)!important;line-height:1.25;color:var(--ink)!important;padding-left:18px;border-left:1px solid var(--jade);margin:20px 0!important}
+.vers span{display:block;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.egal{display:flex;align-items:baseline;gap:16px;margin:22px 0;padding:16px 18px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(12,16,13,.6);max-width:480px}
+.egal strong{font-weight:900;font-stretch:72%;font-size:54px;line-height:1;color:var(--afro)}
+.egal span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cfc9bd}
+
+.suite .display{font-weight:900;font-stretch:72%;font-size:clamp(52px,9vw,110px);line-height:.9;text-transform:uppercase}
+.suite .display em{display:block;font-family:var(--serif);font-weight:400;font-stretch:100%;text-transform:none;font-size:.56em;color:var(--jade-2)}
+.suite p{color:#cfc9bd;margin-top:20px;max-width:500px}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:16px 26px;border-radius:999px;text-decoration:none;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#050605;background:var(--afro);
+  box-shadow:0 0 26px 4px rgba(252,200,16,.38),0 0 70px 12px rgba(252,200,16,.14);transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+
+footer{position:relative;z-index:2;padding:40px var(--pad) 48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);background:var(--bg)}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* apparition au défilement */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* rail des étapes */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:12px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:transparent;transition:color .3s}
+.rail a i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(236,230,218,.45);transition:.3s}
+.rail a.vu i{background:var(--jade-2);box-shadow:none}
+.rail a.on{color:var(--ink)}
+.rail a.on i{background:var(--afro);box-shadow:0 0 14px var(--afro)}
+.rail a:hover{color:var(--dim)}
+@media (max-width:760px){.rail{right:10px}.rail a{font-size:0}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.descendre i{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="voile"></div>
 
-<header class="top">
-  <a class="mark" href="/" aria-label="Afronaute, accueil"><i></i>Afronaute</a>
-  <nav class="mono" aria-label="Navigation">
+<header class="entete">
+  <a class="marque" href="/arapiano/"><img src="/arapiano/assets/img/afronaute-badge-jaune-detoure.png" alt=""><span>Afronaute<b class="com">.com</b></span></a>
+  <nav>
     <a href="/arapiano/">L'album</a>
-    <a href="/maquettes/">Maquettes</a>
-    <a href="/histoire/" aria-current="page">Histoire</a>
+    <a href="/histoire/" aria-current="page">L'histoire</a>
+    <a href="/arapiano/#achat" class="acheter">Avant-première</a>
   </nav>
 </header>
 
+<nav class="rail" id="rail" aria-label="Étapes"></nav>
+
 <main>
-
-<section class="ouv">
-  <div class="halo" aria-hidden="true"></div>
-  <div class="mono dim">Pas de « qui sommes-nous »</div>
-  <h1 class="display">L'histoire<em>du site.</em></h1>
-  <p>Pourquoi Afronaute existe, comment il a été construit, et par qui. Dans l'ordre, sans rien enjoliver.</p>
-  <div class="maj mono">Page vivante · dernière mise à jour le 16.11.2026</div>
+<section class="bloc ouverture" data-etape="Départ">
+  <p class="kick rv">Pas de « qui sommes-nous »</p>
+  <h1 class="rv d1">L'histoire<em>du site.</em></h1>
+  <p class="rv d2">Pourquoi Afronaute existe, comment il a été construit, et par qui. Dans l'ordre, sans rien enjoliver.</p>
+  <p class="maj rv d3">Page vivante · dernière mise à jour le 05.12.2026</p>
+  <p class="descendre rv d3"><i></i>Descends, la trajectoire se dessine</p>
 </section>
 
-<!-- ═══ Pour ajouter une étape : copier un bloc <section class="etape rv"> et le placer à sa date. ═══ -->
+<!-- Pour ajouter une étape : copier un bloc <section class="bloc etape"> et le placer à sa date. La trajectoire s'allonge toute seule. -->
 
-<section class="etape rv">
-  <div class="quand"><small>Avant le site</small>2020</div>
-  <div>
-    <h2>Tout commence par une phrase dans une chanson.</h2>
-    <div class="txt">
-      <p>En 2020, Davis Johnes écrit un titre qu'il appelle <b>Harenbi</b>. Au milieu du texte, une ligne lancée comme une promesse :</p>
-      <p class="vers">« J'frai appli iPhone. »<span>Harenbi · 2020</span></p>
-      <p>La même année, dans <b>Robin des Rues</b>, il écrit ce que cette appli devra faire un jour :</p>
-      <p class="vers">« Ils ont tous pris sans rien donner. J'vais tout reprendre pour tout redonner. »<span>Robin des Rues · mars 2020</span></p>
-      <p>Il n'y a encore ni site ni plan. Seulement l'intention, datée, dans les paroles.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="2020">
+  <p class="quand rv"><b>2020</b>Avant le site</p>
+  <h2 class="rv d1">Tout commence par une phrase dans une chanson.</h2>
+  <p class="rv d2">En 2020, Davis Johnes écrit un titre qu'il appelle <b>Harenbi</b>. Au milieu du texte, une ligne lancée comme une promesse :</p>
+  <p class="vers rv d2">« J'frai appli iPhone. »<span>Harenbi · 2020</span></p>
+  <p class="rv d3">La même année, dans <b>Robin des Rues</b>, il écrit ce que cette appli devra faire un jour :</p>
+  <p class="vers rv d3">« Ils ont tous pris sans rien donner. J'vais tout reprendre pour tout redonner. »<span>Robin des Rues · mars 2020</span></p>
+  <p class="rv d3">Il n'y a encore ni site ni plan. Seulement l'intention, datée, dans les paroles.</p>
 </section>
 
-<section class="etape rv">
-  <div class="quand"><small>Le constat</small>10 ans</div>
-  <div>
-    <h2>Plus de cinq cents titres, et des fractions de centime.</h2>
-    <div class="txt">
-      <p>Davis fait du RnB en français depuis La Réunion. Dix ans de studio, plus de cinq cents titres écrits. Et un calcul que connaissent tous les artistes indépendants : sur les plateformes d'écoute, il faut des centaines de lectures pour gagner ce que rapporte un seul achat.</p>
-      <p>Il ne veut pas quitter ces plateformes. Il veut autre chose à côté : <b>un endroit où celui qui aime un titre peut l'acheter à celui qui l'a fait.</b> Un fichier, un prix, et personne au milieu pour décider de ce que la musique vaut.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="10 ans">
+  <p class="quand rv"><b>10 ans</b>Le constat</p>
+  <h2 class="rv d1">Plus de cinq cents titres, et des fractions de centime.</h2>
+  <p class="rv d2">Davis fait du RnB en français depuis La Réunion. Dix ans de studio, plus de cinq cents titres écrits. Et un calcul que connaissent tous les artistes indépendants : sur les plateformes d'écoute, il faut des centaines de lectures pour gagner ce que rapporte un seul achat.</p>
+  <p class="rv d3">Il ne veut pas quitter ces plateformes. Il veut autre chose à côté : <b>un endroit où celui qui aime un titre peut l'acheter à celui qui l'a fait.</b> Un fichier, un prix, et personne au milieu pour décider de ce que la musique vaut.</p>
 </section>
 
-<section class="etape rv">
-  <div class="quand"><small>Printemps</small>2026</div>
-  <div>
-    <h2>La première version s'appelle Harenbi. Elle est jaune.</h2>
-    <div class="txt">
-      <p>Six ans après la chanson, le site existe. Il porte son nom. Un artiste peut créer son compte, déposer un titre et sa pochette. Un visiteur écoute trente secondes, paie, télécharge. Le premier paiement d'essai passe.</p>
-      <p>Davis ne construit pas seul. Dès cette première version, il travaille avec <b>Zoro</b>, son intelligence artificielle. Le partage des rôles n'a pas changé depuis : <b>Davis décide, Zoro fabrique, Davis corrige.</b></p>
-      <p>Le 6 mai 2026, Harenbi prend son nom définitif : <b>Aveleno</b>.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="Printemps 2026">
+  <p class="quand rv"><b>2026</b>Printemps</p>
+  <h2 class="rv d1">La première version s'appelle Harenbi. Elle est jaune.</h2>
+  <p class="rv d2">Six ans après la chanson, le site existe. Il porte son nom. Un artiste peut créer son compte, déposer un titre et sa pochette. Un visiteur écoute trente secondes, paie, télécharge. Le premier paiement d'essai passe.</p>
+  <p class="rv d3">Davis ne construit pas seul. Dès cette première version, il travaille avec <b>Zoro</b>, son intelligence artificielle. Le partage des rôles n'a pas changé depuis : <b>Davis décide, Zoro fabrique, Davis corrige.</b></p>
+  <p class="rv d3">Le 6 mai 2026, Harenbi prend son nom définitif : <b>Aveleno</b>.</p>
 </section>
 
-<section class="etape fort rv" id="madagascar">
-  <div class="quand"><small>20 juin 2026</small>Mada&shy;gascar</div>
-  <div>
-    <h2>Le jour où le site trouve sa raison d'être.</h2>
-    <div class="txt">
-      <p>Davis vient de Madagascar. Ce jour-là, il assiste à l'assemblée d'une association réunionnaise qui construit des écoles et des cantines sur l'île. Dans les comptes, une ligne l'arrête :</p>
-      <div class="egal mono">
-        <div><span>2 €</span><span>Les repas d'un enfant pendant une semaine</span></div>
-      </div>
-      <p>Il rentre avec une idée simple : sur ses propres titres, <b>donner la plus grande part aux enfants de Madagascar</b> et ne garder que de quoi faire tourner la machine. Quelques jours plus tard, il l'écrit noir sur blanc :</p>
-      <p class="vers">« On n'achète plus une musique, on sauve une vie. »<span>Davis Johnes · juillet 2026</span></p>
-      <p>Ce n'est possible qu'en vente directe : avec des fractions de centime, il n'y a rien à partager. Et une autre question arrive dans la foulée : <b>et si chaque artiste d'Aveleno reversait une part à la cause de son choix ?</b> Un endroit où vendre sa musique ferait toujours du bien.</p>
-      <p>Le détail du reversement sera écrit ici, chiffres à l'appui, le jour où il sera en place. Pas avant.</p>
-    </div>
-  </div>
+<section class="bloc etape fort" data-etape="Madagascar">
+  <p class="quand rv"><b>Madagascar</b>20 juin 2026</p>
+  <h2 class="rv d1">Le jour où le site trouve sa raison d'être.</h2>
+  <p class="rv d2">Davis vient de Madagascar. Ce jour-là, il assiste à l'assemblée d'une association réunionnaise qui construit des écoles et des cantines sur l'île. Dans les comptes, une ligne l'arrête :</p>
+  <div class="egal rv d2"><strong>2 €</strong><span>Les repas d'un enfant pendant une semaine</span></div>
+  <p class="rv d3">Il rentre avec une idée simple : sur ses propres titres, <b>donner la plus grande part aux enfants de Madagascar</b> et ne garder que de quoi faire tourner la machine. Quelques jours plus tard, il l'écrit noir sur blanc :</p>
+  <p class="vers rv d3">« On n'achète plus une musique, on sauve une vie. »<span>Davis Johnes · juillet 2026</span></p>
+  <p class="rv d3">Ce n'est possible qu'en vente directe : avec des fractions de centime, il n'y a rien à partager. Et une autre question arrive dans la foulée : <b>et si chaque artiste reversait une part à la cause de son choix ?</b> Un endroit où vendre sa musique ferait toujours du bien.</p>
+  <p class="rv d3">Le détail du reversement sera écrit ici, chiffres à l'appui, le jour où il sera en place. Pas avant.</p>
 </section>
 
-<section class="etape rv">
-  <div class="quand"><small>Rentrée</small>Reprise</div>
-  <div>
-    <h2>La première version s'éteint. On reprend tout.</h2>
-    <div class="txt">
-      <p>L'été passe sur d'autres chantiers. À la rentrée 2026, la première version ne répond plus : ce qui la faisait tourner s'est arrêté, faute d'activité. Rien n'avait encore été vendu, personne n'a rien perdu. Mais il faut reconstruire.</p>
-      <p>La décision : repartir de plus petit, et de plus solide. <b>D'abord la musique de Davis, sur des bases qu'on tient nous-mêmes.</b> Les autres artistes ensuite.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="Rentrée">
+  <p class="quand rv"><b>Reprise</b>Rentrée 2026</p>
+  <h2 class="rv d1">La première version s'éteint. On reprend tout.</h2>
+  <p class="rv d2">L'été passe sur d'autres chantiers. À la rentrée 2026, la première version ne répond plus : ce qui la faisait tourner s'est arrêté, faute d'activité. Rien n'avait encore été vendu, personne n'a rien perdu. Mais il faut reconstruire.</p>
+  <p class="rv d3">La décision : repartir de plus petit, et de plus solide. <b>D'abord la musique de Davis, sur des bases qu'on tient nous-mêmes.</b> Les autres artistes ensuite.</p>
 </section>
 
-<section class="etape rv">
-  <div class="quand"><small>1er octobre 2026</small>Maquettes</div>
-  <div>
-    <h2>Deux maquettes, gratuites, telles quelles.</h2>
-    <div class="txt">
-      <p>Le site rouvre par un geste : <a href="/maquettes/">deux maquettes</a> sorties de la session sans retouche, à écouter avec les paroles et à télécharger gratuitement.</p>
-      <p>Davis cale lui-même les paroles sur la musique, ligne par ligne, pour que le texte s'allume au bon moment. Chaque fichier porte son empreinte : n'importe qui peut vérifier qu'il a reçu l'original, au bit près.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="1er octobre">
+  <p class="quand rv"><b>Maquettes</b>1er octobre 2026</p>
+  <h2 class="rv d1">Deux maquettes, gratuites, telles quelles.</h2>
+  <p class="rv d2">Le site rouvre par un geste : deux maquettes sorties de la session sans retouche, à écouter avec les paroles et à télécharger gratuitement.</p>
+  <p class="rv d3">Davis cale lui-même les paroles sur la musique, ligne par ligne, pour que le texte s'allume au bon moment. Chaque fichier porte son empreinte : n'importe qui peut vérifier qu'il a reçu l'original, au bit près.</p>
 </section>
 
-<section class="etape rv">
-  <div class="quand"><small>16 novembre 2026</small>Nouveau visage</div>
-  <div>
-    <h2>Une nuit, Davis dort. Zoro redessine le site.</h2>
-    <div class="txt">
-      <p>La consigne tient en une phrase, dictée avant d'aller se coucher : refaire le site pour la sortie, et raconter son histoire au lieu d'écrire un « qui sommes-nous ».</p>
-      <p>Les pages que tu lis ont été dessinées cette nuit-là. Celle-ci aussi : elle sera complétée à chaque étape, par lui et par Zoro.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="16 novembre">
+  <p class="quand rv"><b>Une nuit</b>16 novembre 2026</p>
+  <h2 class="rv d1">Davis dort. Zoro redessine le site.</h2>
+  <p class="rv d2">La consigne tient en une phrase, dictée avant d'aller se coucher : refaire le site pour la sortie, et raconter son histoire au lieu d'écrire un « qui sommes-nous ».</p>
+  <p class="rv d3">Cette page est née cette nuit-là. Elle est complétée à chaque étape, par lui et par Zoro.</p>
 </section>
 
-<section class="etape rv">
-  <div class="quand"><small>17 novembre</small>2026</div>
-  <div>
-    <h2>Aveleno devient Afronaute.</h2>
-    <div class="txt">
-      <p>Le nom de domaine d'Aveleno, sans l'accent, a été racheté par un site de Botox. Davis ne veut pas qu'on confonde. Le nom change : <b>Afronaute</b>.</p>
-      <p>Un astronaute n'est pas libre parce qu'il a des idées, mais parce qu'il a un véhicule. L'artiste indépendant a déjà la liberté de créer ; il lui manque la distribution. Afronaute est la fusée qui transporte sa musique. Le design reste le même pour l'instant.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="17 novembre">
+  <p class="quand rv"><b>Afronaute</b>17 novembre 2026</p>
+  <h2 class="rv d1">Aveleno devient Afronaute.</h2>
+  <p class="rv d2">Le nom de domaine d'Aveleno, sans l'accent, a été racheté par un site de Botox. Davis ne veut pas qu'on confonde. Le nom change : <b>Afronaute</b>.</p>
+  <p class="rv d3">Un astronaute n'est pas libre parce qu'il a des idées, mais parce qu'il a un véhicule. L'artiste indépendant a déjà la liberté de créer ; il lui manque la distribution. <b>Afronaute est la fusée qui transporte sa musique.</b></p>
 </section>
 
-<section class="etape fort rv">
-  <div class="quand"><small>20 décembre 2026</small>Arapiano</div>
-  <div>
-    <h2>Le premier album vendu ici.</h2>
-    <div class="txt">
-      <p><a href="/arapiano/">ARAPIANO</a>, l'album de Davis Johnes, sort officiellement le 20 décembre 2026. Il est proposé d'abord sur Afronaute, en avant-première, à 9,99 €.</p>
-      <p>C'est le vrai test : un album entier, acheté directement à celui qui l'a écrit.</p>
-    </div>
-  </div>
+<section class="bloc etape" data-etape="5 décembre">
+  <p class="quand rv"><b>Décollage</b>5 décembre 2026</p>
+  <h2 class="rv d1">Le site ouvre ses portes, en trois dimensions.</h2>
+  <p class="rv d2">La page de l'album est refaite en particules : un piano, un kayamb, onze tubes à essai, une vague. <b>Radio Afronaute</b> joue les extraits au hasard, entre deux annonces.</p>
+  <p class="rv d3">Le même soir, le paiement est branché et le site s'ouvre à tous. ARAPIANO est en vente quinze jours avant sa sortie.</p>
 </section>
 
-<section class="suite">
-  <div class="display rv">La suite <em>s'écrit ici.</em></div>
-  <p class="rv">L'ouverture aux autres artistes, le reversement pour Madagascar, les prochains titres : chaque étape sera ajoutée à cette page, à sa date.</p>
-  <div class="acts rv">
-    <a class="btn" href="/arapiano/">Écouter l'album <span class="fleche">→</span></a>
-    <a class="btn line" href="/#artistes">Tu es artiste ?</a>
-  </div>
+<section class="bloc etape fort" data-etape="20 décembre">
+  <p class="quand rv"><b>Arapiano</b>20 décembre 2026</p>
+  <h2 class="rv d1">Le premier album vendu ici.</h2>
+  <p class="rv d2"><a href="/arapiano/">ARAPIANO</a>, l'album de Davis Johnes, sort officiellement le 20 décembre 2026, jour de la Fèt Kaf. Il est proposé d'abord sur Afronaute, en avant-première, à 9,99 €.</p>
+  <p class="rv d3">C'est le vrai test : <b>un album entier, acheté directement à celui qui l'a écrit.</b></p>
 </section>
 
+<section class="bloc suite" data-etape="La suite">
+  <p class="display rv">La suite<em>s'écrit ici.</em></p>
+  <p class="rv d1">L'ouverture aux autres artistes, le reversement pour Madagascar, les prochains titres : chaque étape sera ajoutée à cette page, à sa date.</p>
+  <p class="rv d2"><a class="btn" href="/arapiano/">Écouter l'album <span>→</span></a></p>
+</section>
 </main>
 
-<footer class="foot mono">
-  <div class="cols"><a href="/">Afronaute</a><a href="/arapiano/">L'album</a><a href="/maquettes/">Maquettes</a></div>
-  <div class="cols"><span>RGPD · aucun cookie, aucun traceur</span></div>
+<footer>
+  <span>Afronaute · musique indépendante</span>
+  <span><a href="/arapiano/">L'album</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgv/">CGV</a> · <a href="/confidentialite/">Confidentialité</a></span>
 </footer>
 
-<script src="/assets/aveleno.js" defer></script>
+<script>
+/* apparitions + rail, même sans WebGL */
+(function(){
+  const blocs=[...document.querySelectorAll('main .bloc')], rail=document.getElementById('rail');
+  blocs.forEach((b,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=b.dataset.etape+'<i></i>';
+    a.onclick=e=>{e.preventDefault();b.scrollIntoView({behavior:'smooth'});};rail.appendChild(a);});
+  const liens=[...rail.children];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  function majRail(){const m=innerHeight*.5;let k=0;blocs.forEach((b,i)=>{if(b.getBoundingClientRect().top<m)k=i;});
+    liens.forEach((a,i)=>{a.classList.toggle('on',i===k);a.classList.toggle('vu',i<k);});}
+  addEventListener('scroll',majRail,{passive:true});majRail();
+})();
+</script>
+<script type="importmap">{"imports":{"three":"/arapiano/assets/vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas = document.getElementById('scene');
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false, powerPreference:'high-performance'}); }
+catch(e){ canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setClearColor(0x050605, 1);
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x050605, 0.018);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 400);
+
+/* ── la trajectoire : une spirale qui monte de la Terre vers l'orbite ── */
+const blocs = [...document.querySelectorAll('main .bloc')];
+const N = blocs.length;
+const pts = [];
+for (let i = 0; i <= N * 3; i++) {
+  const t = i / (N * 3), a = t * Math.PI * 5.2, r = 7 + 4 * Math.sin(t * Math.PI);
+  pts.push(new THREE.Vector3(Math.cos(a) * r, t * 120 - 10, Math.sin(a) * r));
+}
+const courbe = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
+
+const vert = `
+attribute float aU; attribute float aS; attribute float aG;
+uniform float uProg; uniform float uT; uniform float uPx;
+varying float vA; varying float vG; varying float vTete;
+void main(){
+  float passe = smoothstep(aU - 0.006, aU + 0.004, uProg);
+  float avance = 1.0 - smoothstep(0.0, 0.10, uProg - aU);
+  vTete = passe * avance;
+  vG = aG;
+  vA = mix(0.16, 1.0, passe) * (0.55 + 0.45 * sin(uT * 1.7 + aS * 40.0));
+  vec3 p = position;
+  p += normalize(p - vec3(0.0, p.y, 0.0) + 0.001) * vTete * 0.35 * sin(uT * 6.0 + aS * 30.0);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = (aS * (1.0 + vTete * 1.6) + aG * 3.2 * passe) * uPx / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const frag = `
+uniform vec3 uJade; uniform vec3 uOr;
+varying float vA; varying float vG; varying float vTete;
+void main(){
+  vec2 c = gl_PointCoord - 0.5; float d = length(c);
+  if (d > 0.5) discard;
+  float halo = smoothstep(0.5, 0.0, d);
+  vec3 col = mix(uJade, uOr, clamp(vTete * 1.2 + vG, 0.0, 1.0));
+  gl_FragColor = vec4(col, halo * vA);
+}`;
+const uniforms = {
+  uProg:{value:0}, uT:{value:0}, uPx:{value:300},
+  uJade:{value:new THREE.Color(0x84c79a)}, uOr:{value:new THREE.Color(0xfcc810)}
+};
+const mat = new THREE.ShaderMaterial({vertexShader:vert, fragmentShader:frag, uniforms,
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending});
+
+/* traînée : particules réparties le long de la courbe */
+const NB = innerWidth < 700 ? 14000 : 26000;
+const NB_ETAPE = 420;
+const total = NB + N * NB_ETAPE;
+const pos = new Float32Array(total * 3), aU = new Float32Array(total), aS = new Float32Array(total), aG = new Float32Array(total);
+const v = new THREE.Vector3(), tg = new THREE.Vector3(), n1 = new THREE.Vector3(), n2 = new THREE.Vector3(), haut = new THREE.Vector3(0,1,0);
+function gauss(){ return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+function poser(i, u, ray, taille, g){
+  courbe.getPointAt(u, v); courbe.getTangentAt(u, tg);
+  n1.crossVectors(tg, haut).normalize(); n2.crossVectors(tg, n1).normalize();
+  const a = Math.random() * Math.PI * 2, r = ray * Math.abs(gauss());
+  pos[i*3]   = v.x + (n1.x * Math.cos(a) + n2.x * Math.sin(a)) * r;
+  pos[i*3+1] = v.y + (n1.y * Math.cos(a) + n2.y * Math.sin(a)) * r;
+  pos[i*3+2] = v.z + (n1.z * Math.cos(a) + n2.z * Math.sin(a)) * r;
+  aU[i] = u; aS[i] = taille; aG[i] = g;
+}
+for (let i = 0; i < NB; i++) poser(i, Math.random(), 0.55, 0.6 + Math.random() * 1.4, 0);
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+geo.setAttribute('aU', new THREE.BufferAttribute(aU, 1));
+geo.setAttribute('aS', new THREE.BufferAttribute(aS, 1));
+geo.setAttribute('aG', new THREE.BufferAttribute(aG, 1));
+scene.add(new THREE.Points(geo, mat));
+
+/* étapes : un amas d'or à la place de chaque étape sur la trajectoire */
+let uEtapes = [];
+function placerEtapes(){
+  const max = document.documentElement.scrollHeight - innerHeight || 1;
+  uEtapes = blocs.map(b => Math.min(0.995, Math.max(0.003, (b.offsetTop + b.offsetHeight * 0.5 - innerHeight * 0.5) / max)));
+  for (let k = 0; k < N; k++)
+    for (let j = 0; j < NB_ETAPE; j++) poser(NB + k * NB_ETAPE + j, uEtapes[k], 1.1 + (k === 0 ? 0 : 0.3), 0.8 + Math.random() * 2.2, 0.9);
+  ['position','aU','aS','aG'].forEach(n => geo.attributes[n].needsUpdate = true);
+}
+
+/* étoiles */
+const NE = 2600, sp = new Float32Array(NE * 3);
+for (let i = 0; i < NE; i++){ const r = 90 + Math.random() * 120, a = Math.random() * Math.PI * 2, y = (Math.random() - 0.3) * 260;
+  sp[i*3] = Math.cos(a) * r; sp[i*3+1] = y; sp[i*3+2] = Math.sin(a) * r; }
+const geoE = new THREE.BufferGeometry(); geoE.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+scene.add(new THREE.Points(geoE, new THREE.PointsMaterial({color:0xece6da, size:0.5, sizeAttenuation:true, transparent:true, opacity:0.55, depthWrite:false, fog:false})));
+
+/* caméra : elle suit la tête de la trajectoire */
+let cible = 0, prog = 0;
+const fige = new URLSearchParams(location.search).get('fige');   // ?fige=0.4 : fige la trajectoire pour une capture
+function lireDefilement(){ if (fige !== null) { cible = +fige; return; } const max = document.documentElement.scrollHeight - innerHeight; cible = max > 0 ? scrollY / max : 0; }
+addEventListener('scroll', lireDefilement, {passive:true});
+function taille(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  uniforms.uPx.value = h * renderer.getPixelRatio() * 0.2;
+  if (w >= 860) camera.setViewOffset(w, h, -w * 0.2, 0, w, h); else camera.clearViewOffset();
+  placerEtapes(); lireDefilement();
+}
+addEventListener('resize', taille); taille();
+document.fonts && document.fonts.ready.then(taille);
+
+const tete = new THREE.Vector3(), regard = new THREE.Vector3(), camPos = new THREE.Vector3();
+const etroit = () => innerWidth < 860;
+let t0 = performance.now();
+function boucle(now){
+  const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+  prog += (cible - prog) * (reduit ? 1 : Math.min(1, dt * 3.2));
+  uniforms.uProg.value = prog; uniforms.uT.value = now / 1000;
+  const u = Math.min(0.999, Math.max(0.001, prog));
+  courbe.getPointAt(u, tete);
+  regard.copy(tete); regard.y += 6;   // on regarde vers le haut : la fusée monte, sa traînée reste en dessous
+  const ang = Math.atan2(tete.z, tete.x) + (etroit() ? 0.9 : 1.25);
+  const dist = etroit() ? 44 : 38;
+  camPos.set(Math.cos(ang) * dist, tete.y - 10, Math.sin(ang) * dist);
+  camera.position.lerp(camPos, reduit ? 1 : Math.min(1, dt * 2.5));
+  /* sur grand écran, setViewOffset tient la trajectoire à droite du texte */
+  camera.lookAt(regard);
+  renderer.render(scene, camera);
+  requestAnimationFrame(boucle);
+}
+requestAnimationFrame(boucle);
+</script>
 </body>
 </html>
